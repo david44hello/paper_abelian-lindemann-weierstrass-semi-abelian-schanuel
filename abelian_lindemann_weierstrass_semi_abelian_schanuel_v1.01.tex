@@ -1,0 +1,928 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{capt-of}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,patterns,shapes.geometric}
+\usepackage[margin=1in]{geometry}
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\bottomfraction}{0.95}
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\floatpagefraction}{0.65}
+\setcounter{topnumber}{4}
+\setcounter{totalnumber}{4}
+\usepackage[
+  colorlinks=true,
+  linkcolor=black,
+  citecolor=black,
+  urlcolor=blue,
+  pdftitle={Abelian Lindemann-Weierstrass, Elliptic Four Exponentials, and Split Semi-Abelian Schanuel Are True},
+  pdfauthor={Dave Goel}
+]{hyperref}
+
+\setlist[enumerate]{leftmargin=2em,itemsep=2pt,topsep=3pt}
+\setlist[itemize]{leftmargin=1.6em,itemsep=2pt,topsep=3pt}
+
+\numberwithin{equation}{section}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheoremstyle{breakthm}{5pt}{5pt}{\itshape}{}{\bfseries}{.}{\newline}{}
+\theoremstyle{breakthm}
+\newtheorem{question}[theorem]{Open Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Qbar}{\overline{\mathbb{Q}}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\A}{\mathbb{A}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\Gm}{\mathbb{G}_{\mathrm{m}}}
+\newcommand{\Ga}{\mathbb{G}_{\mathrm{a}}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\GSp}{\operatorname{GSp}}
+\newcommand{\MT}{\operatorname{MT}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Alb}{\operatorname{Alb}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\dR}{\mathrm{dR}}
+\newcommand{\ab}{\mathrm{ab}}
+\newcommand{\tor}{\mathrm{tor}}
+\newcommand{\tors}{\mathrm{tors}}
+\newcommand{\amb}{\mathrm{amb}}
+\newcommand{\an}{\mathrm{an}}
+\newcommand{\sm}{\mathrm{sm}}
+\newcommand{\pol}{\mathrm{pol}}
+\newcommand{\gr}{\mathrm{gr}}
+\newcommand{\graphop}{\mathrm{graph}}
+\newcommand{\maxop}{\mathrm{max}}
+\newcommand{\cbr}{,\allowbreak\,}
+
+\title[Abelian LW, Elliptic Four Exponentials, and Semi-Abelian Schanuel]{Abelian Lindemann--Weierstrass, Elliptic Four Exponentials, and Split Semi-Abelian Schanuel Are True}
+\author{Dave Goel}
+
+\subjclass[2020]{Primary 11J85; Secondary 11J81, 14K05, 14C30}
+\keywords{split semi-abelian Schanuel conjecture, abelian Lindemann--Weierstrass theorem, elliptic four exponentials, $1$-motives, universal vector extensions, Albanese variety}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize First version: December 13, 2026. This version: December 13, 2026.
+\end{center}
+\vspace{0.25\baselineskip}
+
+\begin{abstract}
+We prove the Split Semi-Abelian Schanuel Conjecture for every fixed abelian variety $A$ of arbitrary dimension $g \ge 1$ defined over $\Qbar$, building on the Setting~I moving-sheet subgroup-transfer theorem of our companion paper and the December 2026 period-monodromy and Mumford--Tate preprints of OpenAI. Using minimality induction on the split $1$-motive together with an exhaustive Zero-Residue and Compact-Albanese dichotomy on a smooth projective model of the subgroup graph closure, we establish full differential rank and the transcendence lower bound $\dim \MT(A) + 2\dim X + r$. Two main consequences follow: the full non-CM and CM Split Semi-Abelian and Elliptic Lindemann--Weierstrass Theorem (jointly with all second-kind $\zeta$-values over the full period field, settling Bertolin--Waldschmidt Conjecture~2.3), and the algebraic independence of split semi-abelian logarithms of algebraic points, yielding the Ordinary and Strong Elliptic Four Exponentials Theorems and, for simple abelian varieties, a Strong Abelian Four Exponentials Theorem over the period field.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Transcendence theory for abelian varieties seeks algebraic-independence analogues of Schanuel's conjecture, the Lindemann--Weierstrass theorem, and the Four Exponentials conjecture for abelian exponential maps $\exp_A : \Lie(A)(\C) \to A(\C)$ and their associated second-kind integrals. In the classical setting over $\Qbar$, W\"ustholz's Analytic Subgroup Theorem~\cite{Wus89} and the Huber--W\"ustholz period theorem~\cite{HW22} settled the \emph{linear} theory of $1$-periods. On the algebraic-independence side, extending the Lindemann--Weierstrass theorem to commutative algebraic groups was highlighted in Waldschmidt's \emph{Open Diophantine Problems}~\cite[\S3.1, p.~271]{Wal04} (citing Philippon~\cite{Phi87}). Classical theorems of Philippon~\cite{Phi83} and W\"ustholz~\cite{Wus83} established abelian Lindemann--Weierstrass in the complex multiplication (CM) case without second-kind $\zeta$-values, classical exponentials, or the period-field base; Chudnovsky~\cite{Chu80} proved algebraic independence of CM elliptic periods $\omega_1, \eta_1$ and lower bound $\ge 2$ for non-CM curves; recently Bertolin~\cite[Theorem~0.1]{Ber26} combined CM elliptic $\wp$-values with classical exponentials $e^{t_j}$, and Senthil~Kumar~\cite[Theorem~1]{SK26} obtained a weaker lower bound for the total transcendence degree over $\Q$ of a field containing a period, a quasiperiod, and elliptic and $\zeta$-values. Beyond single-point transcendence of $\wp(p_1)$ (Schneider~1937; see~\cite[Theorem~2.5(1) and Corollary~2.6]{BW25}), however, non-CM elliptic Lindemann--Weierstrass for $m \ge 2$ arguments $p_1, p_2 \in \Qbar$, full joint independence with $\zeta(p_i)$ and $e^{t_j}$ over the period field, and non-CM abelian varieties of arbitrary dimension $g \ge 1$ all remained open. Likewise, general elliptic and abelian Four Exponentials resisted proof beyond the classical Six Exponentials regime and restricted CM period-ratio instances~\cite[Corollary~5.2]{Kri26}.
+
+\begin{figure}[!p]
+\centering
+\resizebox{\textwidth}{!}{\begin{tikzpicture}[
+    >=Latex,
+    font=\small,
+    prior/.style={fill=green!14!teal!12, draw=green!42!black, line width=0.80pt},
+    blocked/.style={fill=red!20, draw=red!52!black, dash dot, line width=0.85pt,
+      postaction={pattern=north west lines, pattern color=red!55!black!72}},
+    newres/.style={fill=green!44!teal!86, draw=green!18!black, line width=1.15pt},
+    newpill/.style={font=\scriptsize\bfseries, text=green!16!black,
+      fill=white, fill opacity=0.96, text opacity=1, inner xsep=3.0pt, inner ysep=1.5pt,
+      rounded corners=2pt, draw=green!22!black!55, very thin},
+    blockpill/.style={font=\scriptsize\bfseries, text=red!55!black,
+      fill=white, fill opacity=0.92, text opacity=1, inner xsep=2.6pt, inner ysep=1.2pt,
+      rounded corners=1.6pt},
+    gstar/.style={star, star points=5, star point ratio=2.25,
+      fill=green!72!lime!85!black, draw=black, line width=0.80pt, inner sep=2.15pt},
+    gstarhalo/.style={star, star points=5, star point ratio=2.25,
+      fill=white, draw=white, line width=1.6pt, inner sep=2.65pt}
+]
+
+\begin{scope}[shift={(-3.55, 11.60)}]
+  \node[anchor=west, inner sep=0pt, minimum width=0.38cm, minimum height=0.25cm, prior] (sw1) at (0.00, 0.00) {};
+  \node[anchor=west, right=0.10cm of sw1, font=\scriptsize, inner sep=1pt] (leg1) {Prior literature (\cite{Phi83,Wus83,Wus89,HW22,BT25,Ber26,SK26,Kri26})};
+
+  \node[anchor=west, right=0.38cm of leg1, inner sep=0pt, minimum width=0.38cm, minimum height=0.25cm, blocked] (sw2) {};
+  \node[anchor=west, right=0.10cm of sw2, font=\scriptsize\bfseries, text=red!55!black, inner sep=1pt] (leg2) {Open barrier before this paper};
+
+  \node[anchor=west, right=0.38cm of leg2, inner sep=0pt, minimum width=0.38cm, minimum height=0.25cm, newres] (sw3) {};
+  \node[anchor=west, right=0.10cm of sw3, font=\scriptsize\bfseries, text=green!25!black, inner sep=1pt] (leg3) {NEW (this paper)};
+
+  \node[right=0.45cm of leg3, gstar, inner sep=1.65pt] (sw4) {};
+  \node[anchor=west, right=0.12cm of sw4, font=\scriptsize\bfseries, inner sep=1pt] (leg4) {All $g \ge 1$ settled};
+\end{scope}
+
+\begin{scope}[yshift=6.05cm]
+  \node[anchor=west, font=\bfseries\normalsize] at (-3.65, 4.60)
+    {(A) BEFORE \normalfont\footnotesize (Classical boundary over fixed $A/\Qbar$: linear relations, CM abelian LW, and open arithmetic independence)};
+
+  \draw[black!55, densely dashed, line width=0.85pt] (4.45, -0.05) -- (4.45, 3.74);
+  \node[anchor=south, font=\scriptsize\bfseries, text=black!75] at (4.45, 3.78) {Linear / CM-only frontier};
+
+  \node[anchor=east, align=right, font=\footnotesize] at (-0.18, 3.26)
+    {\textbf{1. Split Semi-Abelian}\\[-1pt]{\scriptsize Schanuel ($A/\Qbar$, $g \ge 1$)}};
+  \filldraw[prior]   (0.00, 2.94) rectangle (4.45, 3.58);
+  \filldraw[blocked] (4.45, 2.94) rectangle (14.20, 3.58);
+  \node[font=\scriptsize, text=green!28!black] at (2.225, 3.26) {Linear \cite{Wus89,HW22} \& Ax \cite{BT25}};
+  \node[blockpill] at (9.325, 3.26) {OPEN: arithmetic $\trdeg$ for moving complex endpoints};
+
+  \node[anchor=east, align=right, font=\footnotesize] at (-0.18, 2.34)
+    {\textbf{2. Abelian \& Elliptic LW}\\[-1pt]{\scriptsize Values $e^u, \exp_A(z), \zeta$}};
+  \filldraw[prior]   (0.00, 2.02) rectangle (4.45, 2.66);
+  \filldraw[blocked] (4.45, 2.02) rectangle (14.20, 2.66);
+  \node[font=\scriptsize, text=green!28!black] at (2.225, 2.34) {CM LW \cite{Phi83,Wus83,Ber26}; \cite{SK26}};
+  \node[blockpill] at (9.325, 2.34) {OPEN: non-CM ($m \ge 2$, $g \ge 1$), full $\zeta$ over $\Qbar(P_0)$};
+
+  \node[anchor=east, align=right, font=\footnotesize] at (-0.18, 1.42)
+    {\textbf{3. Semi-Abelian Logs}\\[-1pt]{\scriptsize Algebraic points $P_i, \alpha_j$}};
+  \filldraw[prior]   (0.00, 1.10) rectangle (4.45, 1.74);
+  \filldraw[blocked] (4.45, 1.10) rectangle (14.20, 1.74);
+  \node[font=\scriptsize, text=green!28!black] at (2.225, 1.42) {Linear indep.\ only \cite{Wus89}};
+  \node[blockpill] at (9.325, 1.42) {OPEN: algebraic independence of abelian \& elliptic logs};
+
+  \node[anchor=east, align=right, font=\footnotesize] at (-0.18, 0.50)
+    {\textbf{4. Four Exponentials}\\[-1pt]{\scriptsize Elliptic \& abelian $2\times 2$}};
+  \filldraw[prior]   (0.00, 0.18) rectangle (4.45, 0.82);
+  \filldraw[blocked] (4.45, 0.18) rectangle (14.20, 0.82);
+  \node[font=\scriptsize, text=green!28!black] at (2.225, 0.50) {Six Exp.; CM cases \cite{Kri26}};
+  \node[blockpill] at (9.325, 0.50) {OPEN: general Elliptic \& Abelian Four Exponentials};
+\end{scope}
+
+\begin{scope}[yshift=0.0cm]
+  \node[anchor=west, font=\bfseries\normalsize] at (-3.65, 4.46)
+    {(B) AFTER \normalfont\footnotesize (This paper: \textcolor{green!25!black}{\bfseries algebraic independence} for split $1$-motives across all $A/\Qbar$ of dimension $g \ge 1$)};
+
+  \draw[black!55, densely dashed, line width=0.85pt] (4.45, -0.05) -- (4.45, 3.74);
+  \draw[green!28!black, line width=1.45pt] (14.20, -0.05) -- (14.20, 3.78);
+  \node[anchor=south, font=\scriptsize\bfseries, text=green!25!black] at (14.20, 3.80) {Full split $1$-motives};
+
+  \node[anchor=east, align=right, font=\footnotesize] at (-0.18, 3.26)
+    {\textbf{1. Split Semi-Abelian}\\[-1pt]{\scriptsize Schanuel ($A/\Qbar$, $g \ge 1$)}};
+  \filldraw[prior]  (0.00, 2.94) rectangle (4.45, 3.58);
+  \filldraw[newres] (4.45, 2.94) rectangle (14.20, 3.58);
+  \node[font=\scriptsize, text=green!28!black] at (2.225, 3.26) {Linear \cite{Wus89,HW22} \& Ax \cite{BT25}};
+  \node[newpill] at (9.325, 3.26) {\hypersetup{linkcolor=green!16!black}NEW: full rank (Thm.~\ref{thm:main-schanuel}) \& $\trdeg$ bound (Cor.~\ref{cor:general-tuple})};
+  \node[anchor=west, font=\scriptsize\bfseries, text=green!22!black] at (14.78, 3.26) {All $g \ge 1$};
+
+  \node[anchor=east, align=right, font=\footnotesize] at (-0.18, 2.34)
+    {\textbf{2. Abelian \& Elliptic LW}\\[-1pt]{\scriptsize Values $e^u, \exp_A(z), \zeta$}};
+  \filldraw[prior]  (0.00, 2.02) rectangle (4.45, 2.66);
+  \filldraw[newres] (4.45, 2.02) rectangle (14.20, 2.66);
+  \node[font=\scriptsize, text=green!28!black] at (2.225, 2.34) {CM LW \cite{Phi83,Wus83,Ber26}; \cite{SK26}};
+  \node[newpill] at (9.325, 2.34) {\hypersetup{linkcolor=green!16!black}NEW: non-CM \& CM + $\zeta$ over $\Qbar(P_0)$ (Thm.~\ref{thm:abelian-lw}, Cor.~\ref{cor:elliptic-lw})};
+  \node[anchor=west, font=\scriptsize\bfseries, text=green!22!black] at (14.78, 2.34) {BW Conj.~2.3};
+
+  \node[anchor=east, align=right, font=\footnotesize] at (-0.18, 1.42)
+    {\textbf{3. Semi-Abelian Logs}\\[-1pt]{\scriptsize Algebraic points $P_i, \alpha_j$}};
+  \filldraw[prior]  (0.00, 1.10) rectangle (4.45, 1.74);
+  \filldraw[newres] (4.45, 1.10) rectangle (14.20, 1.74);
+  \node[font=\scriptsize, text=green!28!black] at (2.225, 1.42) {Linear indep.\ only \cite{Wus89}};
+  \node[newpill] at (9.325, 1.42) {\hypersetup{linkcolor=green!16!black}NEW: $2gm+r$ logs alg.\ indep.\ over $\Qbar(P_0)$, simple $A$ (Thm.~\ref{thm:logs})};
+  \node[anchor=west, font=\scriptsize\bfseries, text=green!22!black] at (14.78, 1.42) {1st \& 2nd kind};
+
+  \node[anchor=east, align=right, font=\footnotesize] at (-0.18, 0.50)
+    {\textbf{4. Four Exponentials}\\[-1pt]{\scriptsize Elliptic \& abelian $2\times 2$}};
+  \filldraw[prior]  (0.00, 0.18) rectangle (4.45, 0.82);
+  \filldraw[newres] (4.45, 0.18) rectangle (14.20, 0.82);
+  \node[font=\scriptsize, text=green!28!black] at (2.225, 0.50) {Six Exp.; CM cases \cite{Kri26}};
+  \node[newpill] at (9.325, 0.50) {\hypersetup{linkcolor=green!16!black}NEW: Elliptic ($k, \Qbar$) \& simple $A$ ($\Qbar(P_0)$) (Cors.~\ref{cor:elliptic-4exp}--\ref{cor:abelian-4exp})};
+  \node[gstarhalo] at (14.46, 0.50) {};
+  \node[gstar]     at (14.46, 0.50) {};
+  \node[anchor=west, font=\scriptsize\bfseries, text=green!22!black] at (14.78, 0.50) {All $g \ge 1$};
+\end{scope}
+\end{tikzpicture}}
+\caption{Before-and-after comparison of algebraic independence for split $1$-motives over abelian varieties $A/\Qbar$ (building on~\cite{Goe26B,OAI-Mon26,OAI-MT26}). Panel~(A) shows the prior boundary: linear relations~\cite{HW22,Wus89}, CM abelian Lindemann--Weierstrass without $\zeta$-values or period-field base~\cite{Phi83,Wus83} (CM mixed~\cite{Ber26}, weaker lower bounds~\cite{SK26}), and restricted CM four-exponentials instances~\cite{Kri26}. Panel~(B) shows the unified resolution across every dimension $g \ge 1$ proved in Theorems~\ref{thm:main-schanuel}, \ref{thm:abelian-lw}, and~\ref{thm:logs} and Corollaries~\ref{cor:general-tuple}, \ref{cor:elliptic-lw}, \ref{cor:elliptic-4exp}, and~\ref{cor:abelian-4exp}.}
+\label{fig:before-after}
+
+\vspace{0.20em}
+\captionof{table}{Previous algebraic-independence scope over fixed abelian varieties $A/\Qbar$ versus the results established in this paper (matching rows~1--4 of Figure~\ref{fig:before-after}; building on~\cite{Goe26B,OAI-Mon26,OAI-MT26}).}
+\label{tab:before-after}
+\vspace{0.10em}
+\footnotesize
+\renewcommand{\arraystretch}{1.01}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.44\textwidth}@{\hspace{1.2em}}>{\raggedright\arraybackslash}p{0.51\textwidth}@{}}
+\toprule
+\textbf{Before this paper} & \textbf{New result in this paper} \\
+\midrule
+Split semi-abelian Schanuel open for all abelian varieties $A/\Qbar$ with moving complex endpoints; only linear $1$-period relations~\cite{HW22,Wus89} and functional Ax--Schanuel~\cite{BT25} known &
+\textbf{Theorem~\ref{thm:main-schanuel}:} Full differential rank $\dim A_x = \dim\MT(A) + 2\dim X + r$ for independent-rank $(X,P,y)$ over any $A/\Qbar$ ($g \ge 1$). \textbf{Corollary~\ref{cor:general-tuple}:} General-tuple lower bound $\trdeg \ge \dim\MT(A) + 2\dim X + r'$ \\
+\addlinespace[2pt]
+CM abelian LW proved without $\zeta$-values or $\Qbar(P_0)$~\cite{Phi83,Wus83} (CM mixed~\cite{Ber26}), single non-CM $\wp(p_1)$ (Schneider), and weaker lower bounds~\cite{SK26}; non-CM LW for $m \ge 2$, $g \ge 1$, and full joint $\zeta$-values over $\Qbar(P_0)$ open &
+\textbf{Theorem~\ref{thm:abelian-lw} \& Corollary~\ref{cor:elliptic-lw}:} Full non-CM \& CM Split Semi-Abelian and Elliptic LW in every dimension $g \ge 1$, jointly with all second-kind $\zeta$-values and $e^{u_j}$ over $\Qbar(P_0)$ (settling~\cite[Conj.~2.3]{BW25}) \\
+\addlinespace[2pt]
+Algebraic independence of abelian and elliptic logarithms of algebraic points open beyond linear independence~\cite{Wus89} &
+\textbf{Theorem~\ref{thm:logs}:} Joint algebraic independence over $\Qbar(P_0)$ of all $2gm + r$ first- and second-kind abelian logarithms and ordinary logarithms of independent algebraic points on simple $A/\Qbar$ \\
+\addlinespace[2pt]
+General Ordinary and Strong Elliptic and Abelian Four Exponentials open beyond Six Exponentials and restricted CM cases~\cite{Kri26} &
+\textbf{Corollaries~\ref{cor:elliptic-4exp} \&~\ref{cor:abelian-4exp}:} Ordinary and Strong Elliptic / Split Semi-Elliptic Four Exponentials over $k$ and $\Qbar$, and Strong Abelian Four Exponentials over $\Qbar(P_0)$ for simple $A$ ($g \ge 1$) \\
+\bottomrule
+\end{tabular}
+\end{figure}
+
+In this paper we establish the full \emph{Split Semi-Abelian Schanuel Conjecture} over every abelian variety $A/\Qbar$ of dimension $g \ge 1$ (within the $1$-motive transcendence framework of Bertolin~\cite{Ber02}, formulated explicitly for split semi-abelian and semi-elliptic $1$-motives by Bertolin--Philippon--Saha--Saha~\cite{BPSS22} and Bertolin--Waldschmidt~\cite{BW25}), and deduce from it the full non-CM and CM Abelian and Elliptic Lindemann--Weierstrass Theorem, the Ordinary and Strong Elliptic Four Exponentials Theorems, and a Strong Abelian Four Exponentials Theorem over the period field for simple abelian varieties. Our proofs combine the Setting~I uniform moving-sheet subgroup-germ transfer theorem of the companion paper~\cite{Goe26B} and the algebraic-endpoint orbit bound of OpenAI~\cite{OAI-Mon26,OAI-MT26} (all explicitly pinned in Appendix~\ref{app:premises}) with a geometric elimination argument: a minimality induction on the split $1$-motive driven by an exhaustive \emph{Zero-Residue / Compact-Albanese dichotomy} on a smooth projective resolution of the subgroup graph closure. Figure~\ref{fig:before-after} and Table~\ref{tab:before-after} (together on page~2) summarize the exact four-part advance over the prior literature.
+
+\subsection{Main results}\label{subsec:main-results}
+
+Throughout this paper we work over $\Qbar \subset \C$ with $\theta := 2\pi i$. Fix an abelian variety $A/\Qbar$ of dimension $g \ge 1$ with a fixed polarization $\psi$ on $H_1(A, \Q)$, Mumford--Tate group $G := \MT(A) \subseteq \GSp(H_1(A, \Q), \psi)$, and Betti-to-de Rham comparison matrix $P_0 \in \GL_{2g}(\C)$ in fixed compatible rational Betti and algebraic de Rham bases of $H_1(A, \Q)$ and $H^1_{\dR}(A)^\vee = \Lie(A^\natural)$. Let $X$ be an abelian subquotient of a finite power $A^m$ defined over $\Qbar$ (allowing $\dim X = 0$), with universal vector extension $\pi^\natural : X^\natural \to X$ and vector kernel $K_X := \ker \pi^\natural$.
+
+For $P \in X(\C)$ and $y = (y_1, \dots, y_r) \in (\C^\times)^r$, we say that $(X, P, y)$ satisfies the \emph{independent-rank hypothesis} if:
+\begin{enumerate}
+\item \emph{(Abelian generation)} the identity component of the Zariski closure $\overline{\Z \cdot P} \subseteq X$ equals $X$ (equivalently, no nonzero homomorphism $\varphi : X \to X'$ over $\Qbar$ kills a positive integer multiple of $P$); and
+\item \emph{(Multiplicative independence)} $y_1, \dots, y_r \in \C^\times$ are multiplicatively independent (equivalently, $\theta, \log y_1, \dots, \log y_r$ are $\Q$-linearly independent).
+\end{enumerate}
+Fix an affine open $U_X \subseteq X$ defined over $\Qbar$ containing $P$ together with an algebraic section $s : U_X \to X^\natural$ defined over $\Qbar$ (normalized with $s(O) = 0$ whenever $O \in U_X$), let $\ell = \log_{X^\natural}(s(P))$ in $\Lie(X^\natural)(\C) \cong \C^{2\dim X}$ be a marked universal-extension logarithm of $s(P)$, and let $\log y = (\log y_1, \dots, \log y_r) \in \C^r$ satisfy $\exp(\log y_j) = y_j$. As detailed in Section~\ref{subsec:setup}, let $W$ be a smooth affine open of the $\Qbar$-Zariski locus of $x := (P\cbr y\cbr P_0\cbr \ell\cbr \theta\cbr \log y)$, and let $A_x := \omega_x(T_x W) \subseteq \Lie(M_{\amb,\C})$ be the differential image at $x$ of the algebraic logarithmic Maurer--Cartan $1$-form $\omega = \Phi^{-1}d\Phi$ of the discrepancy map into the ambient group $M_{\amb} := G \ltimes (H_1(X, \Q) \oplus \Q(1)^r)$.
+
+\begin{theorem}[Split Semi-Abelian Schanuel, Independent-Rank Form]\label{thm:main-schanuel}
+Let $A/\Qbar$ be an abelian variety of dimension $g \ge 1$ with $G = \MT(A)$ and comparison matrix $P_0$. Let $X$ be an abelian subquotient of $A^m$ over $\Qbar$, let $r \ge 0$, and let $(X, P, y)$ satisfy the independent-rank hypothesis, with marked universal-extension logarithm $\ell = \log_{X^\natural}(s(P))$ taken with respect to a local algebraic section $s : U_X \to X^\natural$ defined over $\Qbar$, and logarithms $\log y$. Then the logarithmic Maurer--Cartan differential~\eqref{eq:omega} has full rank at $x = (P, y, P_0, \ell, \theta, \log y)$:
+\[
+\dim_\C A_x \;=\; \dim G + 2\dim X + r,
+\]
+and consequently
+\begin{equation}\label{eq:schanuel-bound}
+\trdeg_{\Qbar} \Qbar\bigl(P,\; y,\; P_0,\; \ell,\; \theta,\; \log y\bigr) \;\ge\; \dim G + 2\dim X + r,
+\end{equation}
+where $\Qbar(P)$ denotes the field generated over $\Qbar$ by the affine coordinates of $P$ in any fixed $\Qbar$-affine chart of $X$ containing $P$.
+\end{theorem}
+
+Reducing an arbitrary tuple to its minimal abelian subvariety and multiplicative rank yields the general-tuple transcendence lower bound.
+
+\begin{corollary}[General-Tuple Split Semi-Abelian Schanuel]\label{cor:general-tuple}
+Let $A/\Qbar$ be an abelian variety of dimension $g \ge 1$, let $P_1, \dots, P_m \in A(\C)$ have marked universal-extension logarithms $\ell_1, \dots, \ell_m \in \C^{2g}$ computed with respect to local algebraic sections $s_i : U_i \to A^\natural$ defined over $\Qbar$, and let $y_1, \dots, y_r \in \C^\times$ have logarithms $\log y_1, \dots, \log y_r$. Let $X \subseteq A^m$ be the identity component of $\overline{\Z \cdot (P_1, \dots, P_m)}$, and let $r' := \rk_\Z(\im(\langle y_1, \dots, y_r \rangle \to \C^\times / \mu_\infty))$. Then
+\begin{multline*}
+\trdeg_{\Qbar} \Qbar\bigl(P_0,\; \theta,\; P_1, \dots, P_m,\; \ell_1, \dots, \ell_m,\; y_1, \dots, y_r,\; \log y_1, \dots, \log y_r\bigr) \\
+\ge\; \dim \MT(A) + 2\dim X + r'.
+\end{multline*}
+In particular, if $A$ is simple and $m' := \rk_{\End^0(A)}(P_1, \dots, P_m \bmod A_{\tors})$, then $\dim X = g m'$ and the lower bound equals $\dim \MT(A) + 2g m' + r'$.
+\end{corollary}
+
+Specializing Theorem~\ref{thm:main-schanuel} to algebraic tangent vectors $z_i \in \Lie(A)(\Qbar)$ and algebraic numbers $u_j \in \Qbar$---and applying W\"ustholz's Analytic Subgroup Theorem~\cite[Main Theorem]{Wus89} on $\Ga \times X'$ to rule out torsion relations---locks the four individual upper bounds to exact equality and proves the full abelian and elliptic Lindemann--Weierstrass theorem in every dimension $g \ge 1$.
+
+\begin{theorem}[Full Split Semi-Abelian Lindemann--Weierstrass Theorem]\label{thm:abelian-lw}
+Let $A/\Qbar$ be an abelian variety of dimension $g \ge 1$ with $G = \MT(A)$ and comparison matrix $P_0$. Let $z_1, \dots, z_m \in \Lie(A)(\Qbar)$ be algebraic tangent vectors, let $X \subseteq A^m$ be the smallest abelian subvariety over $\Qbar$ such that $(z_1, \dots, z_m) \in \Lie(X)(\Qbar)$, and let $u_1, \dots, u_r \in \Qbar$ be $\Q$-linearly independent algebraic numbers. Write $P_i := \exp_A(z_i) \in A(\C)$, fix a local algebraic section $s : U_X \to X^\natural$ defined over $\Qbar$ near $P = (P_1, \dots, P_m) \in X(\C)$, and let $\zeta_P \in \C^{\dim X}$ denote the $\dim X$ second-kind coordinates of the unique marked logarithm $\ell_P = \log_{X^\natural}(s(P))$ lifting $(z_1, \dots, z_m)$. Then:
+\begin{enumerate}
+\item \emph{(Exact four-field independence.)}
+\[
+\trdeg_{\Qbar} \Qbar\bigl(P_0,\; P,\; \zeta_P,\; e^{u_1}, \dots, e^{u_r}\bigr) \;=\; \dim G + 2\dim X + r,
+\]
+and the four subfields $\Qbar(P_0)$, $\Qbar(P)$, $\Qbar(\zeta_P)$, and $\Qbar(e^{u_1}, \dots, e^{u_r})$ are mutually algebraically independent over $\Qbar$, with
+\[
+\trdeg_{\Qbar} \Qbar(P) = \dim X, \qquad \trdeg_{\Qbar} \Qbar(\zeta_P) = \dim X, \qquad \trdeg_{\Qbar} \Qbar(e^{u_1}, \dots, e^{u_r}) = r.
+\]
+\item \emph{(Simple $A$, Full Abelian Lindemann--Weierstrass.)} If $A/\Qbar$ is simple of dimension $g$ and $z_1, \dots, z_m \in \Lie(A)(\Qbar)$ are $\End^0(A)$-linearly independent, then $X = A^m$ ($\dim X = g m$), so with product-adapted local algebraic sections of $A^\natural \to A$ over $\Qbar$ yielding second-kind coordinate tuples $\zeta_1, \dots, \zeta_m \in \C^g$,
+\[
+\trdeg_{\Qbar(P_0)} \Qbar(P_0)\bigl(P_1, \dots, P_m,\; \zeta_1, \dots, \zeta_m,\; e^{u_1}, \dots, e^{u_r}\bigr) \;=\; 2g m + r.
+\]
+In particular, any choice of $gm$ algebraically independent $\Qbar$-rational functions on $A^m$ regular at $(\exp_A(z_1), \dots, \exp_A(z_m))$ yields $gm$ algebraically independent values over $\Qbar(P_0\cbr \zeta_1, \dots, \zeta_m\cbr e^{u_1}, \dots, e^{u_r})$.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}[Full Non-CM and CM Split Semi-Elliptic Lindemann--Weierstrass; {\cite[Conjecture~2.3]{BW25}}]\label{cor:elliptic-lw}
+Let $E/\Qbar$ be any elliptic curve (CM or non-CM) given by $y^2 = 4x^3 - g_2 x - g_3$ ($g_2, g_3 \in \Qbar$) with period lattice $\Omega$, endomorphism field $k := \End^0(E)$, and period/quasiperiod data $\omega_1, \omega_2, \eta_1, \eta_2$. If $t_1, \dots, t_s \in \Qbar$ are $\Q$-linearly independent and $p_1, \dots, p_n \in \Qbar$ are $k$-linearly independent, then $p_i \notin \Omega$ for every $i$ (so $\wp(p_i)$ and $\zeta(p_i)$ are finite) and the $s + 2n$ numbers
+\[
+e^{t_1}, \dots, e^{t_s}, \qquad \wp(p_1), \dots, \wp(p_n), \qquad \zeta(p_1), \dots, \zeta(p_n)
+\]
+are algebraically independent over $\Qbar(\omega_1, \omega_2, \eta_1, \eta_2)$ (and hence over $\Qbar$).
+\end{corollary}
+
+In the dual direction---evaluating at algebraic points $P_i \in A(\Qbar)$ and $\alpha_j \in \Qbar^\times$---the algebraic-endpoint base case yields full algebraic independence of abelian and toric logarithms, which by unique factorization in polynomial rings resolves Ordinary and Strong Elliptic Four Exponentials and Strong Abelian Four Exponentials over $\Qbar(P_0)$ for simple $A$.
+
+\begin{theorem}[Algebraic Independence of Split Semi-Abelian Logarithms]\label{thm:logs}
+Let $A/\Qbar$ be a simple abelian variety of dimension $g \ge 1$ with comparison matrix $P_0$. Let $P_1, \dots, P_m \in A(\Qbar)$ be $\End^0(A)$-linearly independent modulo $A_{\tors}$ with abelian logarithms $z_1, \dots, z_m \in \Lie(A)(\C)$ and second-kind coordinates $\zeta_1, \dots, \zeta_m \in \C^g$ computed with respect to local algebraic sections of $A^\natural \to A$ defined over $\Qbar$, and let $\alpha_1, \dots, \alpha_r \in \Qbar^\times$ be multiplicatively independent with logarithms $\log \alpha_1, \dots, \log \alpha_r \in \C$. Then all $2gm + r$ complex numbers given by the $gm$ coordinates of $z_1, \dots, z_m$, the $gm$ coordinates of $\zeta_1, \dots, \zeta_m$, and $\log \alpha_1, \dots, \log \alpha_r$ are jointly algebraically independent over $\Qbar(P_0)$.
+\end{theorem}
+
+\begin{corollary}[Ordinary and Strong Elliptic and Split Semi-Elliptic Four Exponentials]\label{cor:elliptic-4exp}
+Let $E/\Qbar$ be an elliptic curve ($g_2, g_3 \in \Qbar$) with lattice $\Omega$ and endomorphism field $k := \End^0(E)$.
+\begin{enumerate}
+\item \emph{(Algebraic independence of all $k$-independent elliptic logarithms, including periods.)} If $v_1, \dots, v_d \in \C$ are $k$-linearly independent with $\exp_E(v_i) \in E(\Qbar)$ for all $i$ (allowing $v_i \in \Omega \otimes \Q$), and $u_1, \dots, u_s \in \C$ are $\Q$-linearly independent with $e^{u_j} \in \Qbar^\times$ (allowing $u_j \in 2\pi i\Q$), then the $d + s$ numbers $v_1, \dots, v_d, u_1, \dots, u_s$ are algebraically independent over $\Qbar$.
+\item \emph{(Ordinary Elliptic Four Exponentials.)} If $x_1, x_2 \in \C$ are $k$-linearly independent and $y_1, y_2 \in \C$ are $k$-linearly independent, then at least one of the four points $\exp_E(x_i y_j) \in E(\C)$ ($1 \le i, j \le 2$) lies outside $E(\Qbar)$.
+\item \emph{(Strong Split Semi-Elliptic Four Exponentials.)} If $x_1, x_2 \in \C$ are $\Qbar$-linearly independent and $y_1, y_2 \in \C$ are $\Qbar$-linearly independent, then at least one of the four products $x_i y_j$ ($1 \le i, j \le 2$) lies outside the $\Qbar$-linear span of $1$, all ordinary logarithms $\log \Qbar^\times$, and all elliptic logarithms $\log_E E(\Qbar)$.
+\end{enumerate}
+\end{corollary}
+
+\begin{corollary}[Strong Abelian Four Exponentials in Every Dimension $g \ge 1$]\label{cor:abelian-4exp}
+Let $A/\Qbar$ be a simple abelian variety of dimension $g \ge 1$ with comparison matrix $P_0$ and period lattice $\Lambda_A := \ker(\exp_A : \Lie(A)(\C) \to A(\C))$, and let $\mathcal{L}_A \subset \C$ denote the $\Qbar(P_0)$-linear span of $1$, all ordinary logarithms $\log \Qbar^\times$, and all $g$ coordinates (in a fixed $\Qbar$-basis of $\Lie(A)$) of all abelian logarithms $z \in \Lie(A)(\C)$ of algebraic points $\exp_A(z) \in A(\Qbar)$. If $x_1, x_2 \in \C$ are $\Qbar(P_0)$-linearly independent and $y_1, y_2 \in \C$ are $\Qbar(P_0)$-linearly independent, then at least one of the four products $x_i y_j$ ($1 \le i, j \le 2$) lies outside $\mathcal{L}_A$.
+\end{corollary}
+
+\subsection{Proof architecture, series context, and organization}\label{subsec:architecture}
+
+The heart of this paper is the proof of Theorem~\ref{thm:main-schanuel} (Sections~\ref{sec:setup}--\ref{sec:proof-schanuel}). Suppose a counterexample $(X, P, y)$ exists for fixed $A/\Qbar$, chosen to minimize $\dim X + r$. By the algebraic-endpoint base case (Proposition~\ref{prop:base-case}), at least one endpoint coordinate $f$ (of $P$ or $y$) is transcendental over $\Qbar$, and minimality excludes every nonzero rational toric vector $(0, 0, \mathbf{n})$ and every nonzero abelian subvariety homology $\{0\} \times H_1(B, \C) \times \{0\}$ from the differential image $A_x$ (Lemma~\ref{lem:forbidden}). Invoking the Setting~I uniform moving-sheet subgroup-germ transfer theorem of~\cite{Goe26B} produces a connected complex algebraic subgroup $H^* \subseteq M_{\amb,\C}$ projecting onto $G_\C$ with $(H^*, 1) \subseteq \Phi(W, x)$ and a moving $f$-tangent $v \in T_x W$ satisfying $\omega_x(v) \in \Lie(H^*)$ and $df_x(v) \neq 0$.
+
+Forming the Zariski closure $G_{\graphop} \subseteq W_\C \times H^*$ of the analytic graph of $\Phi$ on $\Phi^{-1}(H^*)$, constancy of the pure period matrix $P_0$ collapses $F := \Phi u^{-1}$ to a pure translation $(I, F_{\ab}, F_{\tor})$ whose single-valued algebraic differential $dF$ has constant maximal-rank image subspace $D \subseteq V_\C \oplus \C^r$ obeying $\{0\} \times D \subseteq \Ad(u) A_p$ along the graph. Passing to a smooth projective resolution $\widetilde{G}_{\gr}$ yields a globally regular morphism $\pi_X : \widetilde{G}_{\gr} \to X_\C$ and forces an exhaustive dichotomy:
+\begin{itemize}
+\item \emph{Case 1 (some $y_j$ is nonconstant on $\widetilde{G}_{\gr}$):} Choosing a transverse disk across a prime divisor $E$ with $\ord_E(y_j) \neq 0$, a local algebraic section change on the principal $K_X$-bundle $X^\natural \to X$ proves that $\pi_X^*(s^*\vec{\eta}_X)$ has residue zero everywhere (Lemma~\ref{lem:zero-residue}), isolating the purely toric residue $(0, -\theta^{-1}\mathbf{n}) \in D$ and driving $(0, 0, \mathbf{n}) \in A_x$---contradicting Lemma~\ref{lem:forbidden}(1).
+\item \emph{Case 2 (all $y_j$ are constant on $\widetilde{G}_{\gr}$):} Then $\pi_X : \widetilde{G}_{\gr} \to X_\C$ is nonconstant, its Albanese image $B \subseteq X$ is a nonzero abelian subvariety defined over $\Qbar$ (by rigidity), and integrating $(dF_{\ab}, dF_{\tor})$ around loops avoiding the polar locus recovers $V_{B,\C} \times \{0\} \subseteq D$ (Lemma~\ref{lem:albanese}); $G$-invariance of $V_{B,\C}$ drives $\{0\} \times V_{B,\C} \times \{0\} \subseteq A_x$---contradicting Lemma~\ref{lem:forbidden}(2).
+\end{itemize}
+
+This article is part of a series on semi-abelian, semi-elliptic, and modular Schanuel theory. Companion~\cite{Goe26A} proves Nesterenko's four-of-five conjecture (and five of six with $\pi$) and transcendence of zeros of Ramanujan's $E_2$, while companion~\cite{Goe26B} establishes the uniform subgroup-transfer theorem used in Section~\ref{sec:proof-schanuel}. Every argument in Sections~\ref{sec:setup}--\ref{sec:four-exp} relies solely on the explicitly pinned statements collected in Appendix~\ref{app:premises} (taken from~\cite{Goe26B} and the December 2026 OpenAI preprints~\cite{OAI-Mon26,OAI-MT26}, commit \texttt{0a7d702}; we take the internal proofs of~\cite{OAI-Mon26,OAI-MT26} as given). In particular, we invoke neither~\cite{OAI-Sch26},~\cite{LLB26}, nor OpenAI's \emph{Effective Zilber--Pink} preprint (used via~\texttt{H-P11} by Peng and Wu~\cite[Theorem~B, Corollaries~12--13]{PW26} to obtain contemporaneous conditional period bounds and the elliptic Bertolin--Waldschmidt Lindemann--Weierstrass bound, as calibrated in Appendix~\ref{app:premises}).
+
+Section~\ref{sec:setup} sets up the discrepancy map, proves the algebraic-endpoint base case, and establishes the minimality exclusion lemma. Section~\ref{sec:proof-schanuel} carries out the graph-closure Zero-Residue / Compact-Albanese dichotomy to prove Theorem~\ref{thm:main-schanuel} and Corollary~\ref{cor:general-tuple}. Section~\ref{sec:lw} proves the W\"ustholz non-torsion lemma, Theorem~\ref{thm:abelian-lw}, and Corollary~\ref{cor:elliptic-lw}. Section~\ref{sec:four-exp} proves Theorem~\ref{thm:logs} and Corollaries~\ref{cor:elliptic-4exp} and~\ref{cor:abelian-4exp}. Section~\ref{sec:discussion} calibrates the results and states two open questions. Appendix~\ref{app:premises} records the exact companion, upstream, and classical inputs together with a detailed scope comparison against~\cite{OAI-Sch26,LLB26,PW26}.
+
+\section{Ambient Setup, Algebraic-Endpoint Base Case, and Minimality Reduction}\label{sec:setup}
+
+\subsection{Ambient group, discrepancy map, and algebraic Maurer--Cartan form}\label{subsec:setup}
+
+Fix a polarized abelian variety $(A, \psi)$ of dimension $g \ge 1$ over $\Qbar$, write $V_0 := H_1(A, \Q)$ and $G := \MT(A) \subseteq \GSp(V_0, \psi)$ with polarization similitude $\mu : G \twoheadrightarrow \Gm$, and fix compatible rational Betti and algebraic de Rham bases of $V_0$ and $H^1_{\dR}(A)^\vee = \Lie(A^\natural)$, yielding the constant comparison matrix $P_0 \in \GL_{2g}(\C)$. (For an elliptic curve $E : y^2 = 4x^3 - g_2 x - g_3$ over $\Qbar$ with de Rham basis $\omega_E = dx/y$, $\eta_E = x\,dx/y$ and oriented symplectic Betti basis $(\gamma_1, \gamma_2)$ with $\im(\omega_2/\omega_1) > 0$, we take $P_E = \begin{pmatrix} \omega_1 & \omega_2 \\ -\eta_1 & -\eta_2 \end{pmatrix}$ so that $\det P_E = \omega_2\eta_1 - \omega_1\eta_2 = \theta = 2\pi i$.)
+
+Let $X$ be an abelian subquotient of a finite power $A^m$ over $\Qbar$ (allowing $\dim X = 0$) and put $V := H_1(X, \Q)$. Functoriality equips $V$ with a $G$-action $a \mapsto a_V$ and yields a comparison matrix $P_X \in \GL_{2\dim X}(\C)$ whose entries are fixed $\Qbar$-linear combinations of entries of $P_0$. For $r \ge 0$, define the connected split ambient $\Q$-algebraic group
+\[
+M_{\amb} \;:=\; G \ltimes \bigl(V \oplus \Q(1)^r\bigr), \qquad \dim M_{\amb} = \dim G + 2\dim X + r,
+\]
+with group law $(a, b_{\ab}, b_{\tor}) \cdot (a', b'_{\ab}, b'_{\tor}) = (aa',\; b_{\ab} + a_V b'_{\ab},\; b_{\tor} + \mu(a) b'_{\tor})$, inverse $(a, b_{\ab}, b_{\tor})^{-1} = (a^{-1}, -a_V^{-1} b_{\ab}, -\mu(a)^{-1} b_{\tor})$, and adjoint action on pure translations
+\begin{equation}\label{eq:adjoint}
+\Ad(a, b_{\ab}, b_{\tor})(0, v_{\ab}, v_{\tor}) \;=\; \bigl(0,\; a_V v_{\ab},\; \mu(a) v_{\tor}\bigr).
+\end{equation}
+
+Let $(X, P, y)$ satisfy the independent-rank hypothesis. Fix an affine open $U_X \subseteq X$ over $\Qbar$ containing $P$ and a regular algebraic section $s : U_X \to X^\natural$ over $\Qbar$ of the universal vector extension $\pi^\natural : X^\natural \to X$ (normalized with $s(O) = 0$ whenever $O \in U_X$). Let $\vec{\eta}_X$ denote the column vector of $2\dim X$ translation-invariant algebraic $1$-forms on $X^\natural$ corresponding to our fixed algebraic de Rham basis of $\Lie(X^\natural)^\vee = H^1_{\dR}(X)$, so that the period lattice of $\vec{\eta}_X$ under $\pi^\natural_* : H_1(X^\natural, \Z) \xrightarrow{\sim} H_1(X, \Z)$ equals $P_X H_1(X, \Z)$. Choose a marked logarithm $\ell \in \Lie(X^\natural)(\C) \cong \C^{2\dim X}$ with $\exp_{X^\natural}(\ell) = s(P)$ and logarithms $\log y = (\log y_1, \dots, \log y_r) \in \C^r$ with $\exp(\log y_j) = y_j$.
+
+Form the tuple of actual comparison data
+\[
+x \;:=\; (P,\; y,\; P_0,\; \ell,\; \theta,\; \log y),
+\]
+and let $W$ be a smooth irreducible affine open subset of the $\Qbar$-Zariski locus of $x$ (defined over a sufficiently large number field $E_0 \subset \Qbar$ containing $i$ and the definition fields of $A, X, U_X, s$, and containing $x$ by genericity). Write $\sigma = (T, Z, t, z)$ for the regular algebraic candidate coordinate functions on $W$ evaluating at $x$ to $(P_0, \ell, \theta, \log y)$, and $T_X$ for the induced $2\dim X \times 2\dim X$ matrix of $\Qbar$-linear combinations of $T$ corresponding to $P_X$. By Deligne's theorem on absolute Hodge cycles~\cite[Main Theorem~2.11 and Proposition~2.9]{Del82}, the Hodge tensors cutting out $G = \MT(A)$ are absolute Hodge, so their algebraic de Rham realizations define the closed $\dim G$-dimensional period torsor $P_0 G \subset \GL(V_0)$ over $\Qbar$. Because $T(x) = P_0$ and $x \in W(\C)$ is generic over $\Qbar$, the $\Qbar$-Zariski locus of $P_0$ is contained in $P_0 G$, forcing $a(p) := P_0^{-1} T(p) \in G(\C)$ identically on $W$. Likewise, the $\Qbar$-algebraic identities defining the summand $X$ and the de Rham polarization pairing $\Psi_{\dR}(T v_1, T v_2) = t\,\psi(v_1, v_2)$ hold at $x$, hence identically on $W$, forcing $P_X^{-1} T_X(p) = a(p)_V$ and $t(p)/\theta = \mu(a(p))$ identically on $W$. Shrinking $W$ over $E_0$ (preserving $x$, since the independent-rank hypothesis forces $P \neq O$ when $\dim X > 0$ and $y_j \neq 1$), we assume $P(p) \in U_X \setminus \{O\}$ (when $\dim X > 0$), $y_j(p) \in \Gm \setminus \{1\}$, $\det T(p) \neq 0$, and $t(p) \neq 0$ throughout $W$.
+
+Near $x$ on $W(\C)$, take analytic branches $\ell(p)$ of $\log_{X^\natural}(s(P(p)))$ and $\log y(p)$ agreeing with $\ell$ and $\log y$ at $x$. Writing $c(p) = (P_0, \ell(p), \theta, \log y(p))$, define the local analytic discrepancy map $\Phi := c^{-1}\sigma : (W, x) \to (M_{\amb,\C}, 1)$ by
+\begin{equation}\label{eq:Phi}
+\Phi(p) \;=\; \bigl(a(p),\; b_{\ab}(p),\; b_{\tor}(p)\bigr)
+\;=\; \Bigl(P_0^{-1} T(p),\; P_X^{-1}\bigl(Z(p) - \ell(p)\bigr),\; \theta^{-1}\bigl(z(p) - \log y(p)\bigr)\Bigr),
+\end{equation}
+so $\Phi(x) = (I, 0, 0) = 1$. Differentiating~\eqref{eq:Phi} and left-multiplying by $\Phi^{-1}$, the constant matrices $P_0, P_X$ and constant $\theta$ cancel identically because $d\ell = s^*\vec{\eta}_X$, $d(\log y) = dy/y$, $a^{-1}P_0^{-1} = T^{-1}$, $a_V^{-1}P_X^{-1} = T_X^{-1}$, and $\mu(a)^{-1}\theta^{-1} = t^{-1}$. Hence the left logarithmic differential $\omega := \Phi^{-1} d\Phi$ is a globally regular algebraic $1$-form over $E_0$ on $W$:
+\begin{equation}\label{eq:omega}
+\omega \;=\; \Phi^{-1} d\Phi \;=\; \Bigl(T^{-1} dT,\; T_X^{-1}\bigl(dZ - s^*\vec{\eta}_X\bigr),\; t^{-1}\bigl(dz - dy/y\bigr)\Bigr) \;\in\; \Omega^1_W \otimes \Lie(M_{\amb,\C}).
+\end{equation}
+Shrinking $W$ once more over $E_0$ (retaining $x$), the differential image subspaces $A_p := \omega_p(T_p W) \subseteq \Lie(M_{\amb,\C})$ have constant dimension $\dim A_p = \dim A_x$ on $W$. Since every tangent vector at the $\Qbar$-generic point $x$ arises from a $\Qbar$-derivation of $\Qbar(x)$ into $\C$, $\dim A_x$ equals the differential rank of~\eqref{eq:omega} at $x$, and $\trdeg_{\Qbar} \Qbar(x) = \dim W \ge \dim A_x$.
+
+\begin{remark}[Role of the $\Qbar$-algebraic section convention]\label{rem:lift-boundary}
+In Theorem~\ref{thm:main-schanuel}, Corollary~\ref{cor:general-tuple}, and Theorem~\ref{thm:logs}, computing marked universal-extension logarithms with respect to local algebraic sections $s : U_X \to X^\natural$ defined over $\Qbar$ is essential. If arbitrary complex lifts in $X^\natural(\C)$ were allowed, then for a non-torsion algebraic point $P = \exp_E(p) \in E(\Qbar)$ on an elliptic curve $E/\Qbar$, choosing the non-algebraic lift $\exp_{E^\natural}(p, 0) \in E^\natural(\C)$ would set the second-kind coordinate to $0$ and adjoin at most one generator over $\Qbar(P_E)$ where two are required. Restricting to $\Qbar$-defined sections $s$ excludes such artificial cancellations while allowing any change between two $\Qbar$-defined sections with compatible marked logarithms (which shifts $\ell$ by a $\Qbar$-algebraic function of $P$ in $K_X$, leaving $\Qbar(P, \ell)$ unchanged).
+\end{remark}
+
+\subsection{Unipotent radical and algebraic-endpoint base case}\label{subsec:base-case}
+
+\begin{proposition}[Unipotent radical and algebraic-endpoint base case]\label{prop:base-case}
+Assume $(X, P, y)$ satisfies the independent-rank hypothesis, and suppose further that $P \in X(\Qbar)$ and $y_1, \dots, y_r \in \Qbar^\times$ (allowing $\dim X = r = 0$). Let $M := [\Z \oplus \Z^r \xrightarrow{(P;\, y)} X \times \Gm^r]$ when $\dim X \ge 1$, and $M := [\Z^r \xrightarrow{y} \Gm^r]$ when $\dim X = 0$ (omitting the abelian path block when $X = 0$, and taking $H^1(A)$ alone when $\dim X = r = 0$). Then:
+\begin{enumerate}
+\item The Mumford--Tate group of the direct-sum mixed Hodge structure $H^1(A) \oplus H^1(M)$ equals $M_{\amb} = G \ltimes (V \oplus \Q(1)^r)$.
+\item $\trdeg_{\Qbar} \Qbar(P_0, \ell, \theta, \log y) = \dim G + 2\dim X + r$, and the differential image has full rank: $A_x = \Lie(M_{\amb,\C})$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Put $H := \MT(H^1(A) \oplus H^1(M)) \subseteq M_{\amb}$ (cf.\ Bertolin~\cite{Ber03} for the general unipotent radical of a $1$-motive). Since $H^1(A)$ is a direct summand, the projection $H \twoheadrightarrow \MT(A) = G$ is surjective. Let $U := \ker(H \to G) \subseteq V \oplus \Q(1)^r$ be the unipotent radical of $H$. Because $U$ is a $G$-invariant $\Q$-subspace and the weight cocharacter $w : \Gm \to G$ acts on $V$ with weight $-1$ and on $\Q(1)^r$ with weight $-2$, $U$ splits canonically as $U = U_{\ab} \oplus U_{\tor}$ with $U_{\ab} \subseteq V$ and $U_{\tor} \subseteq \Q(1)^r$.
+
+When $\dim X \ge 1$, suppose $U_{\ab} \subsetneq V$. Because $U_{\ab}$ is a $G$-invariant $\Q$-subspace of $V = H_1(X, \Q)$, it is a sub-Hodge structure of $H_1(X, \Q)$. By Poincar\'e complete reducibility and the Riemann correspondence, there is an abelian subvariety $B \subsetneq X$ defined over $\Qbar$ (by rigidity of abelian subvarieties over $\Qbar \subset \C$) with $H_1(B, \Q) = U_{\ab}$. Let $\varphi : X \twoheadrightarrow X'' := X/B$ be the nonzero quotient homomorphism. The pushforward $1$-motive $[\Z \xrightarrow{\varphi(P)} X'']$ has trivial unipotent radical $U_{\ab}/H_1(B, \Q) = 0$, so its rational mixed Hodge extension of $\Q(0)$ by $H_1(X'', \Q)$ splits; by~\cite[(10.1.3)--(10.1.6)]{Del74}, this forces $\varphi(P)$ to be torsion in $X''$, contradicting abelian generation of $X$ by $P$. Thus $U_{\ab} = V$.
+
+Suppose $U_{\tor} \subsetneq \Q(1)^r$. Choose a nonzero integer row $\mathbf{v} = (v_1, \dots, v_r) \in \Z^r$ annihilating $U_{\tor}$. The pushforward Kummer $1$-motive $[\Z \xrightarrow{y^{\mathbf{v}}} \Gm]$ ($y^{\mathbf{v}} := \prod_{j=1}^r y_j^{v_j}$) has trivial unipotent radical and hence splits rationally, forcing $y^{\mathbf{v}}$ to be a root of unity and contradicting multiplicative independence of $y_1, \dots, y_r$. Thus $U_{\tor} = \Q(1)^r$, giving $U = V \oplus \Q(1)^r$ and $H = M_{\amb}$.
+
+(2) Since $A, X, P, y_1, \dots, y_r$ are defined over a common number field $F \subset \Qbar$,~\cite[Theorem~1.2]{OAI-MT26} combined with the marked relative-homology/$1$-motive identification of~\cite[\S4.2]{Goe26B} identifies the connected $2$-adic Galois image $G_2(H^1(A) \oplus H^1(M))$ with $M_{\amb,\Q_2}$. To verify that every entry of the algebraic de Rham comparison matrix $c_{M_0}$ of $M_0 := H^1(A) \oplus H^1(M)$ lies in $\Qbar(P_0, \ell, \theta, \log y)$, note that when $\dim X \ge 1$ the principal $K_X$-torsor projection of pairs $\pi^\natural : (X^\natural, \{0, s(P)\}) \to (X, \{O, P\})$ induces isomorphisms on absolute Betti and algebraic de Rham cohomology (since $K_X \cong \Ga^{\dim X}$ is contractible and affine, with $H^0_{\dR}(K_X) = \Qbar$ and $H^{>0}_{\dR}(K_X) = 0$ in characteristic zero), hence an isomorphism on relative cohomology by the long exact sequences. Under this identification (using the dual inverse-transpose pairing between relative $H^1$ and marked $H_1$ comparison matrices, which generates the exact same field), the $2\dim X$ translation-invariant algebraic $1$-forms $\vec{\eta}_X$ on $X^\natural$ (having zero endpoint corrections) integrate along the marked path from $0$ to $s(P)$ to the marked logarithm column $\ell$, while the remaining relative class (represented by a boundary $0$-cochain on $\{0, s(P)\}$ taking values $0$ at $0$ and $1$ at $s(P)$) contributes a rational entry; together with the toric block integrating $dy/y$ to $\log y_j$ and $\theta$ (and omitting the abelian path block when $\dim X = 0$), every entry of $c_{M_0}$ lies in $\Qbar(P_0, \ell, \theta, \log y)$. Applying~\cite[Theorem~7.3]{OAI-Mon26} to the compatible presentation supplied by~\cite[Lemma~3.1 and Proposition~3.3(2)]{Goe26B} therefore yields
+\[
+\trdeg_{\Qbar} \Qbar(P_0, \ell, \theta, \log y) \;\ge\; \dim M_{\amb} \;=\; \dim G + 2\dim X + r.
+\]
+Conversely, since $P \in X(\Qbar)$ and $y \in (\Qbar^\times)^r$ are constant on $W$, the map $\Phi : W(\C) \to M_{\amb,\C}$ satisfies $\sigma = c \cdot \Phi$ and embeds $W$ into the period torsor $c \cdot M_{\amb,\C}$ of dimension $\dim M_{\amb}$. Hence $\dim W \le \dim M_{\amb}$, forcing $\dim W = \dim M_{\amb}$ and making $\Phi : (W, x) \to (M_{\amb,\C}, 1)$ a local biholomorphism. Therefore $A_x = \omega_x(T_x W) = \Lie(M_{\amb,\C})$. In particular, the specialization $X = 0, r = 0$ gives the Grothendieck period equality $\trdeg_{\Qbar}\Qbar(P_0) = \dim G$ (recovering Chudnovsky's CM independence~\cite{Chu80} and giving $\trdeg_{\Qbar}\Qbar(\omega_1, \omega_2, \eta_1, \eta_2) = 4$ for every non-CM elliptic curve).
+\end{proof}
+
+\subsection{Minimality exclusion lemma}\label{subsec:minimality}
+
+Fix $A/\Qbar$ throughout the proof of Theorem~\ref{thm:main-schanuel}. Suppose for contradiction that Theorem~\ref{thm:main-schanuel} fails for some independent-rank triple $(X, P, y)$, and choose a counterexample $(X, P, y)$ \emph{minimizing $\dim X + r$}. Then $A_x \subsetneq \Lie(M_{\amb,\C})$. By Proposition~\ref{prop:base-case}(2), $(P, y)$ cannot be entirely algebraic over $\Qbar$; hence $\dim X + r \ge 1$ and at least one endpoint coordinate (either an affine coordinate of $P \in U_X(\C)$ or one of the toric coordinates $y_j \in \C^\times$) is transcendental over $\Qbar$. Fix such a transcendental endpoint coordinate $f \in E_0[W]$ with $f(x) \notin \Qbar$.
+
+\begin{lemma}[Forbidden subspaces in $A_x$]\label{lem:forbidden}
+For the minimal counterexample $(X, P, y)$, the proper subspace $A_x \subsetneq \Lie(M_{\amb,\C})$ satisfies:
+\begin{enumerate}
+\item \emph{(No rational toric vector.)} $(0, 0, \mathbf{n}) \notin A_x$ for every nonzero $\mathbf{n} \in \Z^r$.
+\item \emph{(No abelian subvariety homology.)} $\{0\} \times H_1(B, \C) \times \{0\} \not\subseteq A_x$ for every nonzero abelian subvariety $B \subseteq X$ defined over $\Qbar$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Suppose $(0, 0, \mathbf{n}) \in A_x$ with $0 \neq \mathbf{n} \in \Z^r$ (so $r \ge 1$). Choose an $(r-1) \times r$ integer matrix $L$ of rank $r - 1$ with $\ker_\Q(L) = \Q \cdot \mathbf{n}$ (taking $L$ to be the empty $0 \times 1$ matrix when $r = 1$, which drops the toric factor). Set $y' := y^L \in (\C^\times)^{r-1}$ componentwise with logarithms $\log y' := L \log y \in \C^{r-1}$. Then $(X, P, y')$ satisfies the independent-rank hypothesis with $\dim X + (r - 1) < \dim X + r$.
+
+Consider the surjective algebraic group homomorphism $\pi_L : M_{\amb} \twoheadrightarrow M'_{\amb} := G \ltimes (V \oplus \Q(1)^{r-1})$ given by $(a, b_{\ab}, b_{\tor}) \mapsto (a, b_{\ab}, L b_{\tor})$, whose Lie algebra kernel is $\C(0, 0, \mathbf{n})$. Setting $z' := Lz$, the algebraic morphism $W \to W'$ sending $(P, y, T, Z, t, z) \mapsto (P, y^L, T, Z, t, Lz)$ maps the generic point $x$ to the generic point $x'$ of the $\Qbar$-Zariski locus $W'$ of $(P, y', P_0, \ell, \theta, \log y')$, hence is dominant and submersive at $x$ in characteristic zero by generic smoothness. Because $\Phi' \circ (W \to W') = \pi_L \circ \Phi$, we have $d\pi_L(A_x) = A'_{x'}$. By minimality of $\dim X + r$, $\dim A'_{x'} = \dim G + 2\dim X + r - 1$. Since $\ker(d\pi_L) = \C(0, 0, \mathbf{n}) \subseteq A_x$, we get $\dim A_x = \dim A'_{x'} + 1 = \dim G + 2\dim X + r$, contradicting $A_x \subsetneq \Lie(M_{\amb,\C})$.
+
+(2) Suppose $\{0\} \times V_{B,\C} \times \{0\} \subseteq A_x$ for a nonzero abelian subvariety $B \subseteq X$ defined over $\Qbar$, where $V_B := H_1(B, \Q)$. Let $X' := X/B$ with quotient homomorphism $\varphi : X \twoheadrightarrow X'$ over $\Qbar$, so $X'$ is an abelian subquotient of $A^m$ with $\dim X' = \dim X - \dim B < \dim X$, and put $P' := \varphi(P) \in X'(\C)$. If a nonzero homomorphism $h : X' \to X''$ killed $N P'$, then $h \circ \varphi : X \to X''$ would be nonzero and kill $N P$, contradicting abelian generation of $X$ by $P$. Thus $(X', P', y)$ satisfies the independent-rank hypothesis with $\dim X' + r < \dim X + r$.
+
+Fix an affine open $U_{X'} \subseteq X'$ over $\Qbar$ containing $P'$ with an algebraic section $s' : U_{X'} \to (X')^\natural$ over $\Qbar$ (shrinking $W$ so $\varphi(P(p)) \in U_{X'}$; in the boundary case $B = X$, where $\dim X' = 0$, the projection drops $(P, Z)$ with empty abelian path column and $M'_{\amb} = G \ltimes \Q(1)^r$). By quotient compatibility~\cite[Lemma~4.1 and Remark~4.6]{Goe26B}, the universal-extension lift $\varphi^\natural : X^\natural \to (X')^\natural$ defines the $\Qbar$-algebraic correction morphism
+\[
+\kappa_\varphi(P) \;:=\; \varphi^\natural s(P) - s'(\varphi(P)) \;\in\; K_{X'} \;=\; \ker\bigl((X')^\natural \to X'\bigr),
+\]
+so that the marked logarithm $\ell' := \varphi_{\dR}(\ell) - \kappa_\varphi(P)$ satisfies $\exp_{(X')^\natural}(\ell') = s'(P')$. Defining the algebraic candidate coordinate $Z' := \varphi_{\dR}(Z) - \kappa_\varphi(P)$ on $W$, we have $Z'(x) = \ell'$, and the algebraic morphism $W \to W'$ sending $(P, y, T, Z, t, z) \mapsto (\varphi(P), y, T, Z', t, z)$ sends $x$ to the generic point $x'$ of the $\Qbar$-locus $W'$ of $(P', y, P_0, \ell', \theta, \log y)$, hence is dominant and submersive at $x$. By exact compatibility $\varphi_{\dR} P_X = P_{X'} \varphi_*$ (where $\varphi_* : H_1(X, \Q) \twoheadrightarrow H_1(X', \Q)$ has kernel $V_B$), the induced discrepancy satisfies
+\[
+P_{X'}^{-1}(Z' - \ell') \;=\; P_{X'}^{-1}\bigl(\varphi_{\dR}(Z - \ell)\bigr) \;=\; \varphi_*\bigl(P_X^{-1}(Z - \ell)\bigr) \;=\; \varphi_*(b_{\ab}),
+\]
+giving $\Phi' \circ (W \to W') = \pi_\varphi \circ \Phi$ for the quotient homomorphism $\pi_\varphi : M_{\amb} \twoheadrightarrow M'_{\amb} := G \ltimes (H_1(X', \Q) \oplus \Q(1)^r)$ whose Lie algebra kernel is $\{0\} \times V_{B,\C} \times \{0\}$. Therefore $d\pi_\varphi(A_x) = A'_{x'}$. Minimality gives $\dim A'_{x'} = \dim G + 2\dim X' + r$, and since $A_x$ contains the entire $2\dim B$-dimensional kernel $\{0\} \times V_{B,\C} \times \{0\}$, we obtain $\dim A_x = \dim A'_{x'} + 2\dim B = \dim G + 2\dim X + r$, again contradicting $A_x \subsetneq \Lie(M_{\amb,\C})$.
+\end{proof}
+
+\section{Proof of Split Semi-Abelian Schanuel: Zero-Residue and Compact-Albanese Dichotomy}\label{sec:proof-schanuel}
+
+We now complete the proof of Theorem~\ref{thm:main-schanuel} and Corollary~\ref{cor:general-tuple} by applying Setting~I subgroup-germ transfer~\cite[Theorem~1.1]{Goe26B} to the minimal counterexample $(X, P, y)$ and analyzing the resulting algebraic graph closure through the exhaustive dichotomy illustrated in Figure~\ref{fig:dichotomy}.
+
+\begin{figure}[ht]
+\centering
+\resizebox{0.97\textwidth}{!}{\begin{tikzpicture}[
+    >=Latex,
+    font=\small,
+    pbox/.style={rectangle, rounded corners=3.5pt, fill=blue!6!white, draw=blue!42!black,
+      line width=0.85pt, inner sep=5pt, font=\scriptsize},
+    c1box/.style={rectangle, rounded corners=3.5pt, fill=orange!9!white, draw=orange!62!black,
+      line width=0.90pt, inner sep=5pt, font=\scriptsize},
+    c2box/.style={rectangle, rounded corners=3.5pt, fill=teal!9!white, draw=teal!48!black,
+      line width=0.90pt, inner sep=5pt, font=\scriptsize},
+    killbox/.style={rectangle, rounded corners=3pt, fill=red!10, draw=red!58!black, dash dot,
+      line width=0.95pt, inner sep=4.5pt, font=\scriptsize},
+    gbox/.style={rectangle, rounded corners=3.5pt, fill=green!16!teal!15, draw=green!28!black,
+      line width=1.05pt, inner sep=5pt, font=\scriptsize}
+]
+
+\node[pbox, text width=15.4cm, align=flush center] (top) at (0, 0)
+  {\textbf{1. Minimal Counterexample \& Smooth Projective Graph Closure (\S\ref{subsec:minimality}, \S\ref{subsec:graph-closure}):}\\[2pt]
+   Minimize $\dim X + r$ with $A_x \subsetneq \Lie(M_{\amb,\C})$ $\implies$ $(0,0,\mathbf{n}) \notin A_x$ and $\{0\} \times V_{B,\C} \times \{0\} \not\subseteq A_x$ (\textbf{Lem.~\ref{lem:forbidden}}).\\[1pt]
+   Setting~I transfer~\cite[Thm.~1.1]{Goe26B} yields $(H^*, 1) \subseteq \Phi(W, x)$ with $df_x(v) \neq 0$ $\implies$ smooth projective model $\widetilde{G}_{\gr}$ of $\overline{\Gamma_{\an}}^{\mathrm{Zar}}$,\\[1pt]
+   global regular map $\pi_X : \widetilde{G}_{\gr} \to X_\C$ (\cite[Thm.~3.2]{Mil08}), and constant-rank $dF$ with $\{0\} \times D \subseteq \Ad(u) A_p$ on $\Gamma_{\an} \cap U_{\maxop}$.};
+
+\node[rectangle, rounded corners=10pt, fill=black!5, draw=black!65, thick, inner xsep=10pt, inner ysep=4pt,
+      font=\scriptsize\bfseries, below=0.38cm of top] (split)
+  {Exhaustive Dichotomy on $\widetilde{G}_{\gr}$:\quad Is some toric coordinate $y_j$ nonconstant on $\widetilde{G}_{\gr}$?};
+
+\node[c1box, text width=7.25cm, align=flush center, minimum height=4.25cm,
+      below=0.46cm of split.south -| top.west, anchor=north west] (c1)
+  {\textbf{Case 1 (YES): Some $y_j$ is nonconstant (\S\ref{subsec:case1})}\\[3pt]
+   Pick prime divisor $E \subset \widetilde{G}_{\gr}$ with $\mathbf{n} = (\ord_E(y_i)) \in \Z^r \setminus \{0\}$
+   and transverse disk $\Delta$ ($E \cap \Delta = \{\xi = 0\}$).\\[3pt]
+   \textbf{Zero-Residue (Lem.~\ref{lem:zero-residue}):} local $s'$ near $\pi_X(q)$ gives\\
+   $s^*\vec{\eta}_X - (s')^*\vec{\eta}_X = d(g_{\dR}) \Rightarrow \Res_{\xi=0}\pi_X^*(s^*\vec{\eta}_X)\big|_\Delta = 0$.\\[3pt]
+   Exact terms vanish $\Rightarrow \Res_{\xi=0}(dF_{\ab}, dF_{\tor}) = (0, -\theta^{-1}\mathbf{n})$\\
+   $\implies (0, \mathbf{n}) \in D \implies (0, 0, \mu(a_u)^{-1}\mathbf{n}) \in A_p$.};
+
+\node[c2box, text width=7.25cm, align=flush center, minimum height=4.25cm,
+      below=0.46cm of split.south -| top.east, anchor=north east] (c2)
+  {\textbf{Case 2 (NO): All $y_1, \dots, y_r$ are constant (\S\ref{subsec:case2})}\\[3pt]
+   Nonconstant $f$ forces $\pi_X : \widetilde{G}_{\gr} \to X_\C$ nonconstant.
+   Albanese image $B := \im(\Alb(\widetilde{G}_{\gr}) \to X_\C)$ is nonzero,
+   $\Qbar$-defined (rigidity), with $G(\C)$-invariant $V_{B,\C} = H_1(B, \C)$.\\[3pt]
+   \textbf{Compact-Albanese (Lem.~\ref{lem:albanese}):} $dy/y \equiv 0$, $H_1(\widetilde{G}_{\gr}\!\setminus\! Z_{\pol}) \twoheadrightarrow V_B$;
+   loop integrals give $\int_\gamma(dF_{\ab}, dF_{\tor}) = (-[\pi_{X,*}(\gamma)], 0)$\\
+   $\implies V_{B,\C} \times \{0\} \subseteq D \implies \{0\} \times V_{B,\C} \times \{0\} \subseteq \Ad(u) A_p$.};
+
+\node[killbox, text width=7.25cm, align=flush center, minimum height=1.05cm, below=0.30cm of c1] (k1)
+  {\textbf{Scale by $\mu(a_u)$ \& limit $(p,u) \to (x,1)$:}\\[2pt]
+   $(0, 0, \mathbf{n}) \in A_x \;\Longrightarrow\; \text{\textcolor{red!60!black}{\textbf{Contradicts Lem.~\ref{lem:forbidden}(1)}}}$};
+
+\node[killbox, text width=7.25cm, align=flush center, minimum height=1.05cm, below=0.30cm of c1.south -| c2.north] (k2)
+  {\textbf{$\Ad(u)^{-1}$ ($G$-invariance) \& limit $(p,u) \to (x,1)$:}\\[2pt]
+   $\{0\}\!\times\! V_{B,\C}\!\times\!\{0\} \subseteq A_x \;\Longrightarrow\; \text{\textcolor{red!60!black}{\textbf{Contradicts Lem.~\ref{lem:forbidden}(2)}}}$};
+
+\node[gbox, text width=15.4cm, align=flush center,
+      below=0.36cm of k1.south -| top.center] (bot)
+  {\textbf{Contradiction in Both Cases $\Longrightarrow$ Full Rank \& Split Semi-Abelian Schanuel (Theorem~\ref{thm:main-schanuel}):}\\[2pt]
+   $A_x = \Lie(M_{\amb,\C})$,\quad $\dim_\C A_x = \dim G + 2\dim X + r$,\quad $\trdeg_{\Qbar}\Qbar(P, y, P_0, \ell, \theta, \log y) \ge \dim\MT(A) + 2\dim X + r$.};
+
+\draw[->, thick, black!75] (top.south) -- (split.north);
+\draw[->, thick, orange!62!black] (split.south -| c1.north) -- (c1.north)
+  node[midway, right=4pt, font=\scriptsize\bfseries, text=orange!62!black] {YES};
+\draw[->, thick, teal!48!black] (split.south -| c2.north) -- (c2.north)
+  node[midway, right=4pt, font=\scriptsize\bfseries, text=teal!48!black] {NO};
+\draw[->, thick, red!58!black] (c1.south) -- (k1.north);
+\draw[->, thick, red!58!black] (c2.south) -- (k2.north);
+\draw[->, thick, green!28!black] (k1.south) -- (k1.south |- bot.north);
+\draw[->, thick, green!28!black] (k2.south) -- (k2.south |- bot.north);
+\end{tikzpicture}}
+\caption{Geometric elimination mechanism in the proof of Theorem~\ref{thm:main-schanuel}. Starting from the Setting~I subgroup-germ transfer $(H^*, 1) \subseteq \Phi(W, x)$ with moving $f$-tangent $v$~\cite[Theorem~1.1]{Goe26B}, passing to a smooth projective resolution $\widetilde{G}_{\gr}$ of the graph closure forces either a toric valuation with zero abelian residue (Case~1, Lemma~\ref{lem:zero-residue}) or a nonzero $\Qbar$-defined Albanese image $B \subseteq X$ (Case~2, Lemma~\ref{lem:albanese}); both contradict Lemma~\ref{lem:forbidden}.}
+\label{fig:dichotomy}
+\end{figure}
+
+\subsection{Graph closure and constant-rank differential \texorpdfstring{$dF$}{dF}}\label{subsec:graph-closure}
+
+Applying Setting~I of~\cite[Theorem~1.1]{Goe26B} to $(W, x)$ with the distinguished transcendental endpoint coordinate $f \in E_0[W]$ yields a connected complex algebraic subgroup $H^* \subseteq M_{\amb,\C}$ projecting onto $G_\C$ and a tangent vector $v \in T_x W$ such that
+\[
+(H^*, 1) \;\subseteq\; \Phi(W, x), \qquad \omega_x(v) \;\in\; \Lie(H^*), \qquad df_x(v) \;\neq\; 0.
+\]
+(Only the existence of some such subgroup $H^*$ projecting onto $G_\C$ with a moving $f$-tangent is used below; its specific unipotent radical plays no further role.)
+
+Because $\dim A_p = \dim \omega_p(T_p W)$ is constant on $W$, the analytic map $\Phi : (W, x) \to (M_{\amb,\C}, 1)$ has constant rank and therefore maps submersively onto its smooth local image germ through $1$. Since $(H^*, 1) \subseteq \Phi(W, x)$, the local analytic inverse image $B_{\an} := \Phi^{-1}(H^*)$ near $x$ is a smooth connected analytic submanifold of $W(\C)$ through $x$ containing $v \in T_x B_{\an}$ and mapping submersively onto a neighborhood of $1$ in $H^*$.
+
+Let $G_{\graphop} \subseteq W_\C \times H^*$ be the complex Zariski closure of the analytic graph
+\[
+\Gamma_{\an} \;:=\; \bigl\{(p, \Phi(p)) : p \in B_{\an}\bigr\} \;\subseteq\; W_\C \times H^*,
+\]
+with coordinate $u = (a_u, b_{u,\ab}, b_{u,\tor})$ on $H^* \subseteq M_{\amb,\C}$. By analytic continuation on the connected manifold $B_{\an}$, every nonempty analytic open subset of $\Gamma_{\an}$ is Zariski-dense in $G_{\graphop}$; in particular $G_{\graphop}$ is irreducible, and since $df_x(v) \neq 0$, the rational function $f$ is nonconstant on $G_{\graphop}$.
+
+Because $P_0 \in \GL_{2g}(\C)$ is a \emph{constant} complex matrix, the algebraic relation $a_u = P_0^{-1} T(p)$ holds on $\Gamma_{\an}$, hence identically on $G_{\graphop}$ (and likewise $\mu(a_u) = t(p)/\theta$ identically on $G_{\graphop}$). Near any graph point $(p_0, u_0) \in \Gamma_{\an}$, the local analytic map $F := \Phi(p) u^{-1}$ therefore has trivial pure component $a(p) a_u^{-1} = I$ on $G_{\graphop}$ and reduces to a pure translation $F = (I, F_{\ab}, F_{\tor})$ with
+\begin{equation}\label{eq:F-def}
+F_{\ab} \;=\; P_X^{-1}\bigl(Z - \ell(p)\bigr) - b_{u,\ab}, \qquad F_{\tor} \;=\; \theta^{-1}\bigl(z - \log y(p)\bigr) - b_{u,\tor}.
+\end{equation}
+Differentiating~\eqref{eq:F-def} on the full tangent space of the smooth locus $G_{\graphop}^{\sm}$ yields the single-valued algebraic $\C$-rational $1$-form $dF = (dF_{\ab}, dF_{\tor})$ with values in $V_\C \oplus \C^r$:
+\begin{equation}\label{eq:dF}
+dF_{\ab} \;=\; P_X^{-1}\bigl(dZ - s^*\vec{\eta}_X\bigr) - db_{u,\ab}, \qquad dF_{\tor} \;=\; \theta^{-1}\bigl(dz - dy/y\bigr) - db_{u,\tor}.
+\end{equation}
+At every graph point $(p, u) \in \Gamma_{\an}$ (where $\Phi(p) = u$), differentiating $\Phi u^{-1}$ yields the exact Lie-algebra identity
+\begin{equation}\label{eq:dF-Ad}
+(0,\; dF_{\ab},\; dF_{\tor}) \;=\; d(\Phi u^{-1}) \;=\; u\bigl(\Phi^{-1} d\Phi - u^{-1} du\bigr) u^{-1} \;=\; \Ad(u)\bigl(\omega_p - u^{-1} du\bigr)
+\end{equation}
+on the full tangent space $T_{(p,u)} G_{\graphop}$ (the first component vanishes identically since $a = a_u$).
+
+Let $U_{\maxop} \subseteq G_{\graphop}^{\sm}$ be the nonempty Zariski-open locus where $dF$ achieves its maximal rank $\rho := \max_{q \in G_{\graphop}^{\sm}} \rk(dF_q)$. We claim that $D_q := \im(dF_q) \subseteq V_\C \oplus \C^r$ is constant on $U_{\maxop}$, equal to a fixed subspace $D \subseteq V_\C \oplus \C^r$. Indeed, by Zariski density of $\Gamma_{\an}$ there exists $q_0 = (p_0, u_0) \in \Gamma_{\an} \cap U_{\maxop}$. On a small analytic neighborhood $N$ of $q_0$ in $U_{\maxop}$, $F$ has constant rank $\rho$, so $F(N)$ is a smooth $\rho$-dimensional complex submanifold of $V_\C \oplus \C^r$ through $0 = F(q_0)$. Since $F \equiv 0$ on $\Gamma_{\an} \cap N$, every $q \in \Gamma_{\an} \cap N$ maps to $0 \in F(N)$, whence $D_q = T_0 F(N)$ is constant on $\Gamma_{\an} \cap N$. Zariski density of $\Gamma_{\an} \cap N$ in $G_{\graphop}$ forces the algebraic morphism $U_{\maxop} \to \Gr(\rho, V_\C \oplus \C^r)$, $q \mapsto D_q$, to be constant, equal to a fixed subspace $D$.
+
+Moreover, at every $(p, u) \in \Gamma_{\an} \cap U_{\maxop}$, submersivity of $\Phi|_{B_{\an}} : B_{\an} \to H^*$ implies $\Lie(H^*) \subseteq A_p$, so $u^{-1} du$ takes values in $\Lie(H^*) \subseteq A_p$. By~\eqref{eq:dF-Ad},
+\begin{equation}\label{eq:D-in-AdA}
+\{0\} \times D \;\subseteq\; \Ad(u) A_p \qquad \text{for every } (p, u) \in \Gamma_{\an} \cap U_{\maxop}.
+\end{equation}
+
+Let $\widetilde{G}_{\gr}$ be a smooth projective complex model of $G_{\graphop}$ (via Hironaka resolution of singularities of a projective closure of $G_{\graphop}$). Because $X_\C$ is an abelian variety, the rational map $\widetilde{G}_{\gr} \dashrightarrow W_\C \to X_\C$ extends uniquely to a \emph{global regular morphism} $\pi_X : \widetilde{G}_{\gr} \to X_\C$~\cite[Theorem~3.2]{Mil08}. Pull back $dF = (dF_{\ab}, dF_{\tor})$ to a vector of meromorphic $1$-forms on $\widetilde{G}_{\gr}$: every constant linear form $\lambda \in D^\perp \subseteq (V_\C \oplus \C^r)^\vee$ annihilates $(dF_{\ab}, dF_{\tor})$ on $U_{\maxop}$, hence identically as a meromorphic $1$-form on $\widetilde{G}_{\gr}$.
+
+We now split into an exhaustive dichotomy according to whether any toric coordinate $y_j$ is nonconstant on $\widetilde{G}_{\gr}$.
+
+\subsection{Case 1: Some toric coordinate \texorpdfstring{$y_j$}{yj} is nonconstant (Zero-Residue Lemma)}\label{subsec:case1}
+
+\begin{lemma}[Zero residue of the abelian path differential]\label{lem:zero-residue}
+Let $E \subset \widetilde{G}_{\gr}$ be any irreducible divisor, and let $\Delta \subset \widetilde{G}_{\gr}$ be a small holomorphic disk meeting $E$ transversely at a general smooth point $q \in E$, with local parameter $\xi$ such that $E \cap \Delta = \{\xi = 0\}$. Then the meromorphic $1$-form $\pi_X^*(s^*\vec{\eta}_X)|_\Delta$ has residue $0$ at $\xi = 0$ (even if $\pi_X(E)$ lies in the polar locus $X \setminus U_X$ of the chosen rational section $s$).
+\end{lemma}
+
+\begin{proof}
+Because the birational map $\widetilde{G}_{\gr} \dashrightarrow G_{\graphop}$ is an isomorphism over a dense Zariski-open of $G_{\graphop}$ meeting $\Gamma_{\an}$ near $(x, 1)$ (where $P(p) \in U_X$), the preimage $\pi_X^{-1}(X \setminus U_X)$ is a proper Zariski-closed subset of $\widetilde{G}_{\gr}$; thus for general $q \in E$, the punctured disk $\Delta \setminus \{0\}$ avoids $\pi_X^{-1}(X \setminus U_X)$ and $s \circ \pi_X|_\Delta$ is meromorphic on $\Delta$. Since $\pi_X : \widetilde{G}_{\gr} \to X_\C$ is globally regular, $\pi_X(q) \in X(\C)$ is well-defined. Because $\pi^\natural : X^\natural \to X$ is a Zariski-locally trivial principal $K_X$-bundle, there exists an affine open neighborhood $U'_X \subseteq X_\C$ of $\pi_X(q)$ admitting a regular algebraic section $s' : U'_X \to X^\natural$. On $U_X \cap U'_X$, the difference $g := s - s' : U_X \cap U'_X \to K_X$ is a rational map into the vector group $K_X$. Viewing $K_X \hookrightarrow \Lie(X^\natural)$ via its differential (using additivity $m^*\vec{\eta}_X = \mathrm{pr}_1^*\vec{\eta}_X + \mathrm{pr}_2^*\vec{\eta}_X$ on the commutative algebraic group $X^\natural$, so translation by $g$ adds $dg_{\dR}$ to the pullback of translation-invariant $1$-forms on $X^\natural$), we have the exact identity of rational $1$-forms on $X_\C$:
+\[
+s^*\vec{\eta}_X - (s')^*\vec{\eta}_X \;=\; d(g_{\dR}),
+\]
+where $g_{\dR}$ is a vector of rational functions on $X_\C$. Shrinking $\Delta$ so that $\pi_X(\Delta) \subseteq U'_X$ and pulling back along the regular morphism $\pi_X$ gives
+\[
+\pi_X^*(s^*\vec{\eta}_X)\big|_\Delta \;=\; \pi_X^*\bigl((s')^*\vec{\eta}_X\bigr)\big|_\Delta + d\bigl(g_{\dR} \circ \pi_X\big|_\Delta\bigr).
+\]
+The first term is holomorphic on $\Delta$, hence has residue $0$ at $\xi = 0$; the second is the exterior derivative of a meromorphic function on $\Delta$, hence also has residue $0$ at $\xi = 0$.
+\end{proof}
+
+\begin{proof}[Elimination of Case 1]
+Suppose some $y_j$ is nonconstant on the smooth projective variety $\widetilde{G}_{\gr}$. Following the logarithmic-derivative residue mechanism of Ax~\cite{Ax71}, choose a prime divisor $E \subset \widetilde{G}_{\gr}$ with $\ord_E(y_j) \neq 0$ and a transverse holomorphic disk $\Delta \subset \widetilde{G}_{\gr}$ with coordinate $\xi$ meeting $E$ at a general smooth point $q \in E$ away from all other components of the divisors of zeros and poles of $y_1, \dots, y_r$, of $Z, b_{u,\ab}, z, b_{u,\tor}$, and of $\pi_X^{-1}(X \setminus U_X)$. Writing $y_i|_\Delta = \xi^{n_i} h_i(\xi)$ with $n_i := \ord_E(y_i) \in \Z$ and holomorphic units $h_i$, we have $\mathbf{n} := (n_1, \dots, n_r) \in \Z^r \setminus \{0\}$ and $\Res_{\xi=0}(dy_i/y_i) = n_i$. Every exact meromorphic term $dZ, db_{u,\ab}, dz, db_{u,\tor}$ has residue $0$ at $\xi = 0$, and $\Res_{\xi=0}(\pi_X^*(s^*\vec{\eta}_X)|_\Delta) = 0$ by Lemma~\ref{lem:zero-residue}. Hence by~\eqref{eq:dF},
+\[
+\Res_{\xi=0}\bigl(dF_{\ab}|_\Delta,\; dF_{\tor}|_\Delta\bigr) \;=\; \bigl(0,\; -\theta^{-1}\mathbf{n}\bigr).
+\]
+Every $\lambda \in D^\perp$ annihilates $(dF_{\ab}, dF_{\tor})|_\Delta$, hence annihilates its residue $(0, -\theta^{-1}\mathbf{n})$, giving $(0, \mathbf{n}) \in D$.
+
+By~\eqref{eq:D-in-AdA}, at every $(p, u) \in \Gamma_{\an} \cap U_{\maxop}$ we have $(0, 0, \mathbf{n}) \in \Ad(u) A_p$. Applying $\Ad(u)^{-1}$ via~\eqref{eq:adjoint} gives $(0, 0, \mu(a_u)^{-1}\mathbf{n}) \in A_p$, and scaling by $\mu(a_u) \in \C^\times$ yields $(0, 0, \mathbf{n}) \in A_p$. Because $\Gamma_{\an} \cap U_{\maxop}$ meets every analytic neighborhood of $(x, 1)$ in $\Gamma_{\an}$ and $\dim A_p$ is constant on $W$, passing to the limit $(p, u) \to (x, 1)$ yields $(0, 0, \mathbf{n}) \in A_x$, contradicting Lemma~\ref{lem:forbidden}(1).
+\end{proof}
+
+\subsection{Case 2: All toric coordinates are constant (Compact-Albanese Period Argument)}\label{subsec:case2}
+
+Now suppose every $y_1, \dots, y_r$ is constant on $\widetilde{G}_{\gr}$. Because the chosen transcendental endpoint coordinate $f$ is nonconstant on $\widetilde{G}_{\gr}$ (from $df_x(v) \neq 0$), $f$ must be an affine coordinate of $P \in U_X(\C)$, so the regular morphism $\pi_X : \widetilde{G}_{\gr} \to X_\C$ is \emph{nonconstant}.
+
+\begin{lemma}[Compact-Albanese period containment and $G$-invariance]\label{lem:albanese}
+Assume all $y_1, \dots, y_r$ are constant on $\widetilde{G}_{\gr}$ and $\pi_X : \widetilde{G}_{\gr} \to X_\C$ is nonconstant. Fix a basepoint $q_0 \in \widetilde{G}_{\gr}(\C)$, and let $B := \im(\alpha : \Alb(\widetilde{G}_{\gr}) \to X_\C)$ be the image of the Albanese homomorphism induced by $q \mapsto \pi_X(q) - \pi_X(q_0)$. Then:
+\begin{enumerate}
+\item $B \subseteq X$ is a nonzero abelian subvariety defined over $\Qbar$, and $V_{B,\C} := H_1(B, \C) \subseteq V_\C$ is $G(\C)$-invariant.
+\item $V_{B,\C} \times \{0\} \subseteq D$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) By the universal property of the Albanese variety of the smooth projective connected variety $\widetilde{G}_{\gr}$, the morphism $q \mapsto \pi_X(q) - \pi_X(q_0)$ factors through $\alpha : \Alb(\widetilde{G}_{\gr}) \to X_\C$, so $B = \im(\alpha)$ is a connected abelian subvariety of $X_\C$ of dimension $\ge 1$ (as $\pi_X$ is nonconstant). Because $X$ is defined over $\Qbar$ and $\Qbar$ is algebraically closed of characteristic zero, rigidity of abelian subvarieties implies that $B$ is defined over $\Qbar$. Thus $V_B := H_1(B, \Q) \subseteq V$ is a sub-Hodge structure, hence $G$-invariant: $a_V(V_{B,\C}) = V_{B,\C}$ for all $a \in G(\C)$.
+
+(2) Let $Z_{\pol} \subset \widetilde{G}_{\gr}$ be the proper Zariski-closed locus where any of $Z, b_{u,\ab}, z, b_{u,\tor}$ or $s \circ \pi_X$ fails to be regular (including $\pi_X^{-1}(X \setminus U_X)$, which is proper as in Lemma~\ref{lem:zero-residue}). Because $Z_{\pol}$ is a finite union of smooth real strata of real codimension at least $2$ in the smooth manifold $\widetilde{G}_{\gr}(\C)$, general-position transversality for $1$-cycles gives a surjection
+\[
+H_1\bigl(\widetilde{G}_{\gr}(\C) \setminus Z_{\pol},\, \Z\bigr) \;\twoheadrightarrow\; H_1\bigl(\widetilde{G}_{\gr}(\C),\, \Z\bigr).
+\]
+Moreover, since $\widetilde{G}_{\gr}$ is smooth and projective, $\pi_{X,*} : H_1(\widetilde{G}_{\gr}(\C), \Q) \twoheadrightarrow H_1(\Alb(\widetilde{G}_{\gr}), \Q) \twoheadrightarrow H_1(B, \Q) = V_B$ is surjective.
+
+Let $\gamma$ be any smooth closed loop in $\widetilde{G}_{\gr}(\C) \setminus Z_{\pol}$. Since every $y_j$ is constant on $\widetilde{G}_{\gr}$, we have $dy/y \equiv 0$, so by~\eqref{eq:dF} both $dF_{\tor} = d(\theta^{-1}z - b_{u,\tor})$ and $d(P_X^{-1}Z - b_{u,\ab})$ are globally exact on $\widetilde{G}_{\gr}(\C) \setminus Z_{\pol}$ and integrate to $0$ around $\gamma$. For the remaining term $-P_X^{-1}\pi_X^*(s^*\vec{\eta}_X)$, the closed curve $s \circ \pi_X \circ \gamma$ in $X^\natural(\C)$ lifts $\pi_X \circ \gamma$ along the fiber bundle $\pi^\natural : X^\natural \to X$ (whose vector fibers $K_X$ are contractible, so $\pi^\natural_* : H_1(X^\natural, \Z) \xrightarrow{\sim} H_1(X, \Z)$). By definition of $P_X$ for the invariant $1$-forms $\vec{\eta}_X$,
+\[
+\int_\gamma \pi_X^*(s^*\vec{\eta}_X) \;=\; \int_{[s \circ \pi_X \circ \gamma]} \vec{\eta}_X \;=\; P_X \cdot [\pi_{X,*}(\gamma)] \;\in\; P_X H_1(X, \Z).
+\]
+Left-multiplying by $-P_X^{-1}$ yields $\int_\gamma (dF_{\ab}, dF_{\tor}) = (-[\pi_{X,*}(\gamma)], 0)$. Every $\lambda \in D^\perp$ kills $(dF_{\ab}, dF_{\tor})$ on $\widetilde{G}_{\gr}(\C) \setminus Z_{\pol}$, hence kills $(-[\pi_{X,*}(\gamma)], 0)$. Since $[\pi_{X,*}(\gamma)]$ spans $V_B$ as $\gamma$ varies, every $\lambda \in D^\perp$ annihilates $V_B \times \{0\}$, proving $V_{B,\C} \times \{0\} \subseteq D$.
+\end{proof}
+
+\begin{proof}[Completion of Case 2 and proof of Theorem~\ref{thm:main-schanuel}]
+By Lemma~\ref{lem:albanese}(2) and~\eqref{eq:D-in-AdA}, at every $(p, u) \in \Gamma_{\an} \cap U_{\maxop}$ we have $\{0\} \times V_{B,\C} \times \{0\} \subseteq \Ad(u) A_p$. Applying $\Ad(u)^{-1}$ via~\eqref{eq:adjoint} and using the $G(\C)$-invariance $a_{u,V}^{-1}(V_{B,\C}) = V_{B,\C}$ from Lemma~\ref{lem:albanese}(1) yields $\{0\} \times V_{B,\C} \times \{0\} \subseteq A_p$. Passing to the limit $(p, u) \to (x, 1)$ along the Zariski-dense graph $\Gamma_{\an} \cap U_{\maxop}$ (using constancy of $\dim A_p$) gives $\{0\} \times V_{B,\C} \times \{0\} \subseteq A_x$, contradicting Lemma~\ref{lem:forbidden}(2).
+
+Both cases of the exhaustive dichotomy yield a contradiction. Hence no counterexample exists, proving Theorem~\ref{thm:main-schanuel}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:general-tuple}]
+By rigidity of abelian subvarieties over $\Qbar \subset \C$, the identity component $X \subseteq A^m$ of $\overline{\Z \cdot (P_1, \dots, P_m)}$ is defined over $\Qbar$, with inclusion $\iota : X \hookrightarrow A^m$. Choose an integer $N \ge 1$ such that $P := N(P_1, \dots, P_m) \in X(\C)$; then $P$ generates $X$. When $\dim X = 0$, no abelian path column is needed. When $\dim X \ge 1$, Poincar\'e complete reducibility provides an integral complementary projection $\pi_X : A^m \twoheadrightarrow X$ over $\Qbar$ with $\pi_X \circ \iota = [M]_X$ for a positive integer $M \ge 1$. Set $\varphi := \pi_X \circ [N] : A^m \to X$; then $P_M := \varphi(P_1, \dots, P_m) = M P \in X(\C)$ generates $X$. Applying quotient compatibility~\cite[Lemma~4.1]{Goe26B} to $\varphi : A^m \to X$ gives an algebraic correction vector $\kappa_\varphi(P_1, \dots, P_m) := \varphi^\natural s_{A^m}(P_1, \dots, P_m) - s_X(P_M) \in K_X$ over $\Qbar$, so that the marked logarithm $\ell_{P_M} := \varphi_{\dR}(\ell_1, \dots, \ell_m) - \kappa_\varphi(P_1, \dots, P_m)$ of $s_X(P_M)$ lies in $\Qbar(P_1, \dots, P_m, \ell_1, \dots, \ell_m)$. For the toric factor, pick $r'$ monomials $y'_1, \dots, y'_{r'}$ in $y_1, \dots, y_r$ forming a basis of $\im(\langle y_1, \dots, y_r \rangle \to \C^\times / \mu_\infty)$; their logarithms are $\Q$-linear combinations of $\log y_1, \dots, \log y_r$ modulo $\theta\Q$. Applying Theorem~\ref{thm:main-schanuel} to $(X, P_M, y')$ gives the desired lower bound. When $A$ is simple with division algebra $D := \End^0(A)$, the left $D$-rows annihilating $(P_1, \dots, P_m) \bmod A_{\tors}$ coincide with the rows vanishing on $X$ and have left $D$-rank $m - m'$, so $X$ has multiplicity $m'$ and $\dim X = g m'$.
+\end{proof}
+
+\section{Full Non-CM and CM Abelian and Elliptic Lindemann--Weierstrass}\label{sec:lw}
+
+We now specialize Theorem~\ref{thm:main-schanuel} to algebraic tangent vectors $z_1, \dots, z_m \in \Lie(A)(\Qbar)$ and algebraic numbers $u_1, \dots, u_r \in \Qbar$. The non-torsion input is supplied by W\"ustholz's Analytic Subgroup Theorem~\cite[Main Theorem]{Wus89}, and the four-field additivity mechanism is depicted alongside the Four Exponentials deduction in Figure~\ref{fig:consequences}.
+
+\begin{figure}[ht]
+\centering
+\resizebox{0.98\textwidth}{!}{\begin{tikzpicture}[
+    >=Latex,
+    font=\small,
+    pbox/.style={rectangle, rounded corners=3.5pt, fill=blue!6!white, draw=blue!42!black,
+      line width=0.85pt, inner sep=5.5pt, font=\footnotesize},
+    gbox/.style={rectangle, rounded corners=3.5pt, fill=green!15!teal!14, draw=green!28!black,
+      line width=1.00pt, inner sep=5.5pt, font=\footnotesize},
+    rbox/.style={rectangle, rounded corners=3.5pt, fill=red!11, draw=red!55!black, dash dot,
+      line width=0.92pt, inner sep=5.5pt, font=\footnotesize}
+]
+
+\node[font=\bfseries\small] (t1) at (0, 0)
+  {(a) Four-Field Additivity: Full Abelian \& Elliptic Lindemann--Weierstrass (Thm.~\ref{thm:abelian-lw}, Cor.~\ref{cor:elliptic-lw})};
+
+\node[pbox, text width=14.6cm, align=flush center, below=0.18cm of t1] (lw1)
+  {\textbf{Algebraic inputs:} $z_1, \dots, z_m \in \Lie(A)(\Qbar)$ (minimal $X \subseteq A^m$), $\Q$-independent $u_1, \dots, u_r \in \Qbar$.\\[2pt]
+   \textbf{W\"ustholz AST (Lemma~\ref{lem:wustholz}):} $P = \exp_X(\mathbf{z})$ generates $X$, and $e^{u_1}, \dots, e^{u_r}$ are mult.\ independent.};
+
+\node[font=\footnotesize\bfseries, text=black!80, align=center, below=0.30cm of lw1] (ublbl)
+  {Four individual upper bounds (sum $= \dim G + 2\dim X + r$):};
+
+\coordinate (bartop) at ([yshift=-0.16cm]ublbl.south);
+\coordinate (barbot) at ([yshift=-1.12cm]ublbl.south);
+
+\filldraw[fill=blue!16!white, draw=blue!45!black, line width=0.85pt]
+  ([xshift=-7.39cm]barbot) rectangle ([xshift=-3.74cm]bartop);
+\node[align=center, font=\footnotesize] at ([xshift=-5.565cm, yshift=0.48cm]barbot)
+  {\textbf{$\Qbar(P_0)$}\\[-1pt]$\le \dim G$};
+
+\filldraw[fill=green!26!teal!22, draw=green!30!black, line width=0.85pt,
+          postaction={pattern=north east lines, pattern color=green!25!black!32}]
+  ([xshift=-3.74cm]barbot) rectangle ([xshift=0.06cm]bartop);
+\node[align=center, font=\footnotesize, fill=white, fill opacity=0.90, text opacity=1, inner xsep=4pt, inner ysep=1.5pt, rounded corners=2pt]
+  at ([xshift=-1.84cm, yshift=0.48cm]barbot)
+  {\textbf{$\Qbar(P)$}\\[-1pt]$\le \dim X$};
+
+\filldraw[fill=orange!20!white, draw=orange!60!black, line width=0.85pt,
+          postaction={pattern=north west lines, pattern color=orange!55!black!36}]
+  ([xshift=0.06cm]barbot) rectangle ([xshift=3.86cm]bartop);
+\node[align=center, font=\footnotesize, fill=white, fill opacity=0.90, text opacity=1, inner xsep=4pt, inner ysep=1.5pt, rounded corners=2pt]
+  at ([xshift=1.96cm, yshift=0.48cm]barbot)
+  {\textbf{$\Qbar(\zeta_P)$}\\[-1pt]$\le \dim X$};
+
+\filldraw[fill=purple!14!white, draw=purple!55!black, line width=0.85pt,
+          postaction={pattern=dots, pattern color=purple!55!black!45}]
+  ([xshift=3.86cm]barbot) rectangle ([xshift=7.39cm]bartop);
+\node[align=center, font=\footnotesize, fill=white, fill opacity=0.92, text opacity=1, inner xsep=4pt, inner ysep=1.5pt, rounded corners=2pt]
+  at ([xshift=5.625cm, yshift=0.48cm]barbot)
+  {\textbf{$\Qbar(e^{\mathbf{u}})$}\\[-1pt]$\le r$};
+
+\draw[thick, green!25!black, <->] ([xshift=-7.39cm, yshift=-0.22cm]barbot) -- ([xshift=7.39cm, yshift=-0.22cm]barbot);
+
+\node[text width=14.4cm, align=flush center, font=\footnotesize\bfseries, text=green!20!black, anchor=north]
+  (lbl) at ([yshift=-0.30cm]barbot)
+  {Theorem~\ref{thm:main-schanuel} lower bound:\quad $\trdeg_{\Qbar}\Qbar(P_0, P, \zeta_P, e^{\mathbf{u}}) \;\ge\; \dim G + 2\dim X + r$};
+
+\draw[->, thick, black!70] (lw1.south) -- (ublbl.north);
+\draw[->, thick, green!28!black] (lbl.south) -- ++(0, -0.32) coordinate (lw2top);
+
+\node[gbox, text width=14.4cm, align=flush center, anchor=north] (lw2) at (lw2top)
+  {\textbf{Exact Equality \& Mutual Algebraic Independence:} $\trdeg_{\Qbar}\Qbar(P_0)=\dim G$, $\trdeg_{\Qbar}\Qbar(P)=\trdeg_{\Qbar}\Qbar(\zeta_P)=\dim X$, $\trdeg_{\Qbar}\Qbar(e^{\mathbf{u}})=r$.\\[2pt]
+   \textbf{Elliptic $g=1$ (Cor.~\ref{cor:elliptic-lw}, BW Conj.~2.3):} non-CM \& CM $e^{t_\ell}, \wp(p_i), \zeta(p_i)$ are $s+2n$ alg.\ indep.\ over $\Qbar(\omega_1, \omega_2, \eta_1, \eta_2)$.};
+
+\node[font=\bfseries\small, below=0.52cm of lw2] (t2)
+  {(b) UFD Matrix Factorization: Elliptic \& Simple Abelian Four Exponentials (\S\ref{sec:four-exp})};
+
+\node[pbox, text width=14.4cm, align=flush center, below=0.18cm of t2] (fe1)
+  {\textbf{1. Algebraic Independence of Logarithms (Prop.~\ref{prop:base-case}(2) $\Rightarrow$ Thm.~\ref{thm:logs}):}\\[2pt]
+   Simple $A/\Qbar$, $\End^0(A)$-indep.\ $P_i \in A(\Qbar) \bmod A_{\tors}$, mult.\ indep.\ $\alpha_j \in \Qbar^\times$, $\Qbar$-sections $\implies$\\[1pt]
+   all $2gm+r$ logs $(z_i, \zeta_i, \log\alpha_j)$ are alg.\ indep.\ over $K_P := \Qbar(P_0)$ \;(for $g=1$: over $\Qbar$, Cor.~\ref{cor:elliptic-4exp}(1)).};
+
+\node[pbox, text width=14.4cm, align=flush center, below=0.28cm of fe1] (fe2)
+  {\textbf{2. Suppose All Four Products $x_i y_j$ Lie in the Logarithm Span:}\\[3pt]
+   $\begin{pmatrix} x_1 y_1 & x_1 y_2 \\ x_2 y_1 & x_2 y_2 \end{pmatrix}
+    \;=\; \begin{pmatrix} L_{11}(\mathbf{V},\mathbf{U}) & L_{12}(\mathbf{V},\mathbf{U}) \\ L_{21}(\mathbf{V},\mathbf{U}) & L_{22}(\mathbf{V},\mathbf{U}) \end{pmatrix}$,\qquad $\deg L_{ij} \le 1$ in the UFD $K[\mathbf{V},\mathbf{U}]$.};
+
+\node[rbox, text width=14.4cm, align=flush center, below=0.28cm of fe2] (fe3)
+  {\textbf{3. Rank-$1$ Determinant + Algebraic Independence $\implies$ UFD Contradiction:}\\[2pt]
+   $L_{11} L_{22} = L_{12} L_{21}$ in $K[\mathbf{V},\mathbf{U}]$; irreducible $\deg 1$ factor gives $L_{11} \mid L_{12}$ or $L_{11} \mid L_{21}$ $\implies$ $y_2/y_1 \in K^\times$ or $x_2/x_1 \in K^\times$ \textbf{(contradiction!)}.};
+
+\node[gbox, text width=14.4cm, align=flush center, below=0.28cm of fe3] (fe4)
+  {\textbf{4. Elliptic \& Simple Abelian Four Exponentials (Cors.~\ref{cor:elliptic-4exp}--\ref{cor:abelian-4exp}):}\\[2pt]
+   Elliptic ($k$- \& $\Qbar$-indep.) and simple Abelian ($K_P$-indep., $g \ge 1$): at least one $x_i y_j$ lies outside the algebraic-point logarithm span.};
+
+\draw[->, thick, black!70] (fe1.south) -- (fe2.north);
+\draw[->, thick, red!55!black] (fe2.south) -- (fe3.north);
+\draw[->, thick, green!28!black] (fe3.south) -- (fe4.north);
+\end{tikzpicture}}
+\caption{Deduction of the two main applications from Theorem~\ref{thm:main-schanuel} and Proposition~\ref{prop:base-case}. Panel~(a) shows how W\"ustholz's non-torsion criterion (Lemma~\ref{lem:wustholz}) forces exact equality across all four subfield transcendence degrees in Theorem~\ref{thm:abelian-lw}. Panel~(b) shows how algebraic independence of split semi-abelian logarithms (Theorem~\ref{thm:logs}) yields the $2 \times 2$ UFD determinant contradiction proving Corollaries~\ref{cor:elliptic-4exp} and~\ref{cor:abelian-4exp}.}
+\label{fig:consequences}
+\end{figure}
+
+\begin{lemma}[W\"ustholz analytic subgroup non-torsion criterion]\label{lem:wustholz}
+Let $X/\Qbar$ be a nonzero abelian variety, and let $z \in \Lie(X)(\Qbar)$ be an algebraic tangent vector not contained in $\Lie(B)(\Qbar)$ for any proper abelian subvariety $B \subsetneq X$ over $\Qbar$. Then $P := \exp_X(z) \in X(\C)$ generates $X$ (no nonzero homomorphism $\varphi : X \to X'$ over $\Qbar$ kills a positive integer multiple of $P$).
+\end{lemma}
+
+\begin{proof}
+Suppose for contradiction that a nonzero homomorphism $\varphi : X \to X'$ over $\Qbar$ and an integer $N \ge 1$ satisfy $N\varphi(P) = O$ in $X'(\C)$. Replacing $\varphi$ by $N\varphi$, the algebraic tangent vector $w := d\varphi(z) \in \Lie(X')(\Qbar)$ satisfies $\exp_{X'}(w) = O$. Because $\ker(\varphi)^\circ \subsetneq X$ is a proper abelian subvariety over $\Qbar$, the hypothesis on $z$ forces $w \neq 0$.
+
+Apply W\"ustholz's Analytic Subgroup Theorem~\cite[Main Theorem]{Wus89} to the commutative algebraic group $G_0 := \Ga \times X'$ over $\Qbar$, the nonzero algebraic tangent vector $v := (1, w) \in \Lie(G_0)(\Qbar)$ whose exponential image $\exp_{G_0}(v) = (1, O)$ lies in $G_0(\Qbar)$, and the $1$-dimensional $\Qbar$-subspace $L_0 := \Qbar \cdot (1, w) \subseteq \Lie(G_0)(\Qbar)$. There exists a connected algebraic subgroup $H_0 \subseteq \Ga \times X'$ over $\Qbar$ with $v \in \Lie(H_0)(\Qbar) \subseteq L_0$, forcing $\Lie(H_0) = L_0$ and $\dim H_0 = 1$. Because the first coordinate of $v = (1, w)$ is $1 \neq 0$, the projection $H_0 \to \Ga$ is a finite \'etale surjection, hence an isomorphism in characteristic zero. Inverting it and projecting to $X'$ produces a nonconstant morphism $\Ga \to X'$ with differential sending $1 \mapsto w \neq 0$. By properness of $X'$, this extends to a nonconstant morphism $\PP^1 \to X'$, which is impossible because every holomorphic $1$-form on $X'$ pulls back to $0$ on $\PP^1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:abelian-lw}]
+If $\dim X = 0$ (i.e., $z_1 = \dots = z_m = 0$), then $P = O$, $\zeta_P$ is empty, and the result reduces to Theorem~\ref{thm:main-schanuel} with $X = 0$ and Lindemann's theorem. Assume $\dim X \ge 1$. By minimality of $X$, $(z_1, \dots, z_m)$ lies in $\Lie(B)(\Qbar)$ for no proper abelian subvariety $B \subsetneq X$ over $\Qbar$, so Lemma~\ref{lem:wustholz} shows that $P = (P_1, \dots, P_m) = \exp_X(z_1, \dots, z_m)$ generates $X$. By Lindemann's theorem (or the same W\"ustholz argument on $\Ga \times \Gm$), $\theta = 2\pi i$ is transcendental, so $\theta, u_1, \dots, u_r$ are $\Q$-linearly independent and $y_j := e^{u_j}$ ($1 \le j \le r$) are multiplicatively independent. Thus $(X, P, y)$ satisfies the independent-rank hypothesis.
+
+Take the unique marked logarithm $\ell_P = \log_{X^\natural}(s(P)) \in \Lie(X^\natural)(\C)$ lifting $(z_1, \dots, z_m) \in \Lie(X)(\Qbar)$ with $\exp_{X^\natural}(\ell_P) = s(P)$ (uniqueness follows because $d\pi^\natural : \Lie(X^\natural) \to \Lie(X)$ is injective on the period lattice $P_X H_1(X, \Z)$). In an algebraic de Rham basis of $\Lie(X^\natural) = H^1_{\dR}(X)^\vee$ extending $K_X = \ker(d\pi^\natural : \Lie(X^\natural) \to \Lie(X))$ (identified with $F^0 \Lie(X^\natural)$ under the dual Hodge filtration) with quotient $\Lie(X^\natural)/K_X = \Lie(X)$, the $\dim X$ first-kind coordinates of $\ell_P$ are the algebraic coordinates of $(z_1, \dots, z_m) \in \Lie(X)(\Qbar)$, while the remaining $\dim X$ coordinates are $\zeta_P \in \C^{\dim X}$. Moreover, $\theta \in \Qbar(P_0)$ (from the polarization identity $\Psi_{\dR}(P_0 v_1, P_0 v_2) = \theta\,\psi(v_1, v_2)$) and $u_1, \dots, u_r \in \Qbar$. Applying Theorem~\ref{thm:main-schanuel} yields
+\[
+\trdeg_{\Qbar} \Qbar\bigl(P_0,\; P,\; \zeta_P,\; e^{u_1}, \dots, e^{u_r}\bigr) \;\ge\; \dim G + 2\dim X + r.
+\]
+On the other hand, we have four individual upper bounds:
+\begin{itemize}
+\item $\trdeg_{\Qbar} \Qbar(P_0) \le \dim G$ (since $P_0$ lies in the $\dim G$-dimensional period torsor $P_0 G$ cut out over $\Qbar$ by~\cite[Main Theorem~2.11, Proposition~2.9, and Corollary~6.4]{Del82});
+\item $\trdeg_{\Qbar} \Qbar(P) \le \dim X$ (since $P \in X(\C)$ lies on the $\dim X$-dimensional $\Qbar$-variety $X$);
+\item $\trdeg_{\Qbar} \Qbar(\zeta_P) \le \dim X$ (at most $\dim X$ complex numbers);
+\item $\trdeg_{\Qbar} \Qbar(e^{u_1}, \dots, e^{u_r}) \le r$ (at most $r$ complex numbers).
+\end{itemize}
+Because the sum of these four upper bounds equals the lower bound $\dim G + 2\dim X + r$, equality holds in every bound and the four transcendence degrees add strictly, proving~(1). For~(2), when $A$ is simple and $z_1, \dots, z_m$ are $\End^0(A)$-linearly independent, no nonzero homomorphism $A^m \to A$ over $\Qbar$ kills $(z_1, \dots, z_m)$, so $X = A^m$ and $\dim X = g m$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:elliptic-lw}]
+Specialize Theorem~\ref{thm:abelian-lw}(2) to $g = 1$ ($A = E$, simple). By Lemma~\ref{lem:wustholz}, each $P_i := \exp_E(p_i)$ is non-torsion, so $p_i \notin \Omega$ and $P_i \in E(\C) \setminus \{O\}$. On the affine chart $E \setminus \{O\}$, $P_i$ has coordinates $(\wp(p_i), \wp'(p_i))$ with $\wp'(p_i)$ algebraic over $\Qbar(\wp(p_i))$, so $\Qbar(P_1, \dots, P_n)$ and $\Qbar(\wp(p_1), \dots, \wp(p_n))$ have the same transcendence degree.
+
+To identify the second-kind coordinates $\zeta_i$ with the classical Weierstrass values $\zeta(p_i)$, let $4x^3 - g_2 x - g_3 = 4(x - e_0)(x - e_1)(x - e_2)$ over $\Qbar$, and choose the nonzero half-period $v_0 \in \frac{1}{2}\Omega \setminus \Omega$ with $2$-torsion point $Q := \exp_E(v_0) = (e_0, 0) \in E(\Qbar) \setminus \{O\}$ (distinct from every non-torsion $P_i$). Translating the second-kind differential $\eta_E = x\,dx/y = \wp(z)\,dz = -d\zeta(z)$ by $Q$ produces the $\Qbar$-algebraic differential
+\[
+\eta_{E, v_0} \;:=\; \wp(z + v_0)\,dz \;=\; \left(e_0 + \frac{(e_0 - e_1)(e_0 - e_2)}{x - e_0}\right)\frac{dx}{y} \;=\; -d\zeta(z + v_0),
+\]
+which is regular on $E \setminus \{Q\}$ (in particular at $O$ and every $P_i$) and represents the exact same class in $H^1_{\dR}(E)$ with periods $-\eta_1, -\eta_2$. Integrating $\eta_{E, v_0}$ along the marked path from $O$ to $P_i$ yields, by the Weierstrass $\zeta$-addition formula~\cite[eq.~(23.10.2)]{DLMF},
+\[
+-\bigl(\zeta(p_i + v_0) - \zeta(v_0)\bigr) \;=\; -\zeta(p_i) - \frac{\wp'(p_i)}{2(\wp(p_i) - e_0)}.
+\]
+On $E \setminus \{Q\}$, the shifted form $\eta_{E, v_0}$ and the pullback of the second-kind component of $\vec{\eta}_E$ along a normalized $\Qbar$-algebraic section $s_0 : E \setminus \{Q\} \to E^\natural$ represent the same class in $H^1_{\dR}(E)$, so their difference equals $dg$ for a regular function $g \in \Qbar[E \setminus \{Q\}]$; translating $s_0$ in the vector kernel $K_E$ by $g - g(O)$ yields a normalized $\Qbar$-algebraic section on $E \setminus \{Q\}$ whose pullback of the second-kind invariant form is $\eta_{E, v_0}$. Because $e_0 \in \Qbar$, changing from this translated section to any fixed local algebraic section $s : U_E \to E^\natural$ defined over $\Qbar$ near $P_i$ alters the second-kind coordinate $\zeta_i$ of $\ell_i = \log_{E^\natural}(s(P_i))$ from $-\zeta(p_i)$ only by a $\Qbar$-algebraic function of $(\wp(p_i), \wp'(p_i))$ (cf.~\cite[\S2]{BW25}, \cite[\S2.4]{FM24}). Hence $\Qbar(P_E\cbr P_1, \dots, P_n\cbr \zeta_1, \dots, \zeta_n\cbr e^{t_1}, \dots, e^{t_s})$ has the same algebraic closure as $\Qbar(\omega_1, \omega_2, \eta_1, \eta_2\cbr e^{t_1}, \dots, e^{t_s}\cbr \wp(p_1), \dots, \wp(p_n)\cbr \zeta(p_1), \dots, \zeta(p_n))$, and Theorem~\ref{thm:abelian-lw}(2) gives exact transcendence degree $s + 2n$ over $\Qbar(\omega_1, \omega_2, \eta_1, \eta_2)$, establishing algebraic independence of all $s + 2n$ listed numbers.
+\end{proof}
+
+\section{Split Semi-Abelian Logarithms and Four Exponentials}\label{sec:four-exp}
+
+\begin{proof}[Proof of Theorem~\ref{thm:logs}]
+Because $A/\Qbar$ is simple and $P_1, \dots, P_m \in A(\Qbar)$ are $\End^0(A)$-linearly independent modulo $A_{\tors}$, the tuple $P := (P_1, \dots, P_m) \in A^m(\Qbar)$ generates $X = A^m$ ($\dim X = g m$). Together with the multiplicatively independent units $y := (\alpha_1, \dots, \alpha_r) \in (\Qbar^\times)^r$, the triple $(A^m, P, y)$ satisfies the independent-rank hypothesis with algebraic endpoints over $\Qbar$. Applying Proposition~\ref{prop:base-case}(2) (with marked logarithms computed via local algebraic sections of $A^\natural \to A$ defined over $\Qbar$) gives
+\[
+\trdeg_{\Qbar} \Qbar\bigl(P_0,\; z_1, \dots, z_m,\; \zeta_1, \dots, \zeta_m,\; \log \alpha_1, \dots, \log \alpha_r\bigr) \;=\; \dim G + 2gm + r.
+\]
+(Here $\theta \in \Qbar(P_0)$ via the polarization.) On the other hand, Proposition~\ref{prop:base-case}(2) with $X = 0$ and $r = 0$ gives $\trdeg_{\Qbar} \Qbar(P_0) = \dim G$. Subtracting $\dim G$ shows that the $2gm + r$ listed complex numbers attain transcendence degree $2gm + r$ over $\Qbar(P_0)$, proving their joint algebraic independence over $\Qbar(P_0)$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:elliptic-4exp}]
+(1) Set $b := 2/[k : \Q] \in \{1, 2\}$, and fix a $k$-basis of $\Omega \otimes \Q$ given by $\{\omega_1, \omega_2\}$ if $b = 2$ (non-CM) or $\{\omega_1\}$ if $b = 1$ (CM). By Proposition~\ref{prop:base-case}(2) (with $X = 0$, $r = 0$), $\trdeg_{\Qbar} \Qbar(P_E) = \dim \MT(E) = 2b$.
+\begin{itemize}
+\item If $E$ is non-CM ($b = 2$), then $\Qbar(P_E) = \Qbar(\omega_1, \omega_2, \eta_1, \eta_2)$ has transcendence degree $4$, so $\omega_1, \omega_2, \eta_1, \eta_2$ are algebraically independent over $\Qbar$, and Legendre's relation $2\pi i = \omega_2\eta_1 - \omega_1\eta_2$ is transcendental over $\Qbar(\omega_1, \omega_2)$ (since $\eta_1, \eta_2$ are algebraically independent over $\Qbar(\omega_1, \omega_2)$).
+\item If $E$ is CM ($b = 1$), writing $\tau := \omega_2/\omega_1 \in k \setminus \Q$ gives $\Qbar(P_E) = \Qbar(\omega_1, \eta_1)$ of transcendence degree $2$, so $\omega_1, \eta_1$ are algebraically independent over $\Qbar$. By the CM quasiperiod relation $\eta_2 = \bar{\tau}\eta_1 + \gamma_{\mathrm{CM}}\omega_1$ with $\gamma_{\mathrm{CM}} \in \Qbar$ (Masser~\cite{Mas75}; see~\cite[eq.~(3.5)]{BW25}), Legendre's identity yields
+\[
+2\pi i \;=\; \omega_2\eta_1 - \omega_1\eta_2 \;=\; \omega_1(\tau - \bar{\tau})\eta_1 - \gamma_{\mathrm{CM}}\omega_1^2,
+\]
+which is transcendental over $\Qbar(\omega_1)$ since $\tau - \bar{\tau} \neq 0$ and $\eta_1$ is transcendental over $\Qbar(\omega_1)$.
+\end{itemize}
+In both cases, the $b + 1$ numbers $\{\omega_1, (\omega_2 \text{ if } b = 2), 2\pi i\}$ are algebraically independent over $\Qbar$.
+
+Choose a maximal subset $\{v'_1, \dots, v'_{d'}\} \subseteq \{v_1, \dots, v_d\}$ that is $k$-linearly independent modulo $\Omega \otimes \Q$ (so $d' \ge d - b$), and a maximal subset $\{u'_1, \dots, u'_{s'}\} \subseteq \{u_1, \dots, u_s\}$ that is $\Q$-linearly independent modulo $2\pi i\Q$ (so $s' \ge s - 1$). By Theorem~\ref{thm:logs}, the $d' + s'$ numbers $v'_1, \dots, v'_{d'}\cbr u'_1, \dots, u'_{s'}$ are algebraically independent over $\Qbar(P_E)$, hence over $\Qbar(\omega_1\cbr (\omega_2)\cbr 2\pi i)$. Combining this with the algebraic independence of $\{\omega_1\cbr (\omega_2)\cbr 2\pi i\}$ over $\Qbar$ shows that the $(b + d') + (1 + s')$ numbers in the union $\{\omega_1\cbr (\omega_2)\cbr v'_1, \dots, v'_{d'}\cbr 2\pi i\cbr u'_1, \dots, u'_{s'}\}$ are algebraically independent over $\Qbar$. Because $v_1, \dots, v_d$ are $k$-linearly independent inside the $k$-span of $\{\omega_1\cbr (\omega_2)\cbr v'_1, \dots, v'_{d'}\}$ and $u_1, \dots, u_s$ are $\Q$-linearly independent inside the $\Q$-span of $\{2\pi i\cbr u'_1, \dots, u'_{s'}\}$, invertible linear changes of basis over $k$ and $\Q$ preserve algebraic independence over $\Qbar$, proving~(1).
+
+(2) Suppose $\exp_E(x_i y_j) \in E(\Qbar)$ for all $1 \le i, j \le 2$. Let $\{v_1, \dots, v_d\} \subseteq \{x_i y_j : 1 \le i, j \le 2\}$ be a maximal $k$-linearly independent subset; by~(1), $v_1, \dots, v_d$ are algebraically independent over $k$. Write $x_i y_j = L_{ij}(v_1, \dots, v_d)$ for nonzero homogeneous linear forms $L_{ij} \in k[V_1, \dots, V_d]$. Because $\det(x_i y_j) = 0$, algebraic independence gives the polynomial identity $L_{11} L_{22} = L_{12} L_{21}$ in the unique factorization domain $k[V_1, \dots, V_d]$ (adapting the polynomial determinant factorization used in the toric case in~\cite[Corollary~1.3]{OAI-Sch26}). Since each $L_{ij}$ is irreducible of degree $1$, $L_{11}$ divides $L_{12}$ or $L_{21}$, so $L_{12} = c L_{11}$ or $L_{21} = c L_{11}$ for some $c \in k^\times$. Evaluating at $(v_1, \dots, v_d)$ gives $y_2 = c y_1$ or $x_2 = c x_1$, contradicting $k$-linear independence of $x_1, x_2$ and $y_1, y_2$.
+
+(3) Suppose all four $x_i y_j$ lie in the $\Qbar$-span of $1$, $\log \Qbar^\times$, and $\log_E E(\Qbar)$. Pick a finite $k$-basis $v_1, \dots, v_d$ of the elliptic logarithms and a finite $\Q$-basis $u_1, \dots, u_s$ of the ordinary logarithms occurring in these four combinations; by~(1), $v_1, \dots, v_d, u_1, \dots, u_s$ are algebraically independent over $\Qbar$. Write $x_i y_j = L_{ij}(v_1, \dots, v_d, u_1, \dots, u_s)$ for nonzero affine-linear polynomials $L_{ij} \in \Qbar[V_1, \dots, V_d, U_1, \dots, U_s]$ of total degree at most $1$. Algebraic independence gives $L_{11} L_{22} = L_{12} L_{21}$. If all four $L_{ij}$ have degree $0$, then $y_1/y_2 = L_{11}/L_{12} \in \Qbar$, contradicting $\Qbar$-independence of $y_1, y_2$. Otherwise, after permuting rows and columns so that $\deg L_{11} = 1$, irreducibility of $L_{11}$ in the UFD $\Qbar[V, U]$ forces $L_{11} \mid L_{12}$ or $L_{11} \mid L_{21}$; since $\deg L_{12}, \deg L_{21} \le 1$, the ratio $L_{12}/L_{11}$ or $L_{21}/L_{11}$ lies in $\Qbar^\times$, contradicting $\Qbar$-linear independence of $y_1, y_2$ or $x_1, x_2$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:abelian-4exp}]
+Suppose all four products $x_i y_j$ lie in $\mathcal{L}_A$. Pick finite $\End^0(A)$-independent non-torsion algebraic points $P_1, \dots, P_m \in A(\Qbar)$ modulo $A_{\tors}$ spanning the algebraic points involved (since each differential $d\phi$ for $\phi \in \End(A)$ is $\Qbar$-linear in our fixed $\Qbar$-basis of $\Lie(A)$; choose logarithms $z_1, \dots, z_m \in \Lie(A)(\C)$, noting every period shift in $\Lambda_A \otimes \Q$ has coordinates in $K_P := \Qbar(P_0)$) and a finite multiplicatively independent set $\alpha_1, \dots, \alpha_r \in \Qbar^\times$ spanning the toric points modulo roots of unity (every $2\pi i\Q$ shift lies in $K_P$, since $\theta = 2\pi i \in \Qbar(P_0)$ via the polarization). By Theorem~\ref{thm:logs}, the $gm + r$ numbers formed by all $gm$ coordinates of $z_1, \dots, z_m$ and $\log \alpha_1, \dots, \log \alpha_r$ are algebraically independent over $K_P$. Writing each $x_i y_j$ as a nonzero affine-linear polynomial $L_{ij}$ of total degree at most $1$ over $K_P$ in these $gm + r$ indeterminates gives $L_{11} L_{22} = L_{12} L_{21}$ in the UFD $K_P[Z, U]$. If all four $L_{ij}$ have degree $0$, then $y_1/y_2 = L_{11}/L_{12} \in K_P$, contradicting $K_P$-independence of $y_1, y_2$. Otherwise, permuting rows and columns so that $\deg L_{11} = 1$, irreducibility of $L_{11}$ forces $L_{11} \mid L_{12}$ or $L_{11} \mid L_{21}$, whence $y_2/y_1 \in K_P^\times$ or $x_2/x_1 \in K_P^\times$, contradicting the $K_P$-linear independence of $x_1, x_2$ and $y_1, y_2$.
+\end{proof}
+
+\section{Discussion}\label{sec:discussion}
+
+Theorems~\ref{thm:main-schanuel}, \ref{thm:abelian-lw}, and~\ref{thm:logs} establish the arithmetic transcendence lower bound and exact cases of algebraic independence for split $1$-motives over fixed abelian varieties $A/\Qbar$ in every dimension $g \ge 1$ (given the pinned Setting~I transfer engine~\cite{Goe26B} and upstream inputs~\cite{OAI-Mon26,OAI-MT26}). Theorem~\ref{thm:abelian-lw} and Corollary~\ref{cor:elliptic-lw} extend the CM abelian Lindemann--Weierstrass theorems of Philippon~\cite{Phi83} and W\"ustholz~\cite{Wus83} (and the CM split elliptic--exponential theorem of Bertolin~\cite{Ber26}) to all non-CM abelian varieties and elliptic curves, adjoin all second-kind $\zeta$-values, and establish independence over the full period field $\Qbar(P_0)$, settling~\cite[Conjecture~2.3]{BW25}. Meanwhile, Corollaries~\ref{cor:elliptic-4exp} and~\ref{cor:abelian-4exp} prove the Ordinary and Strong Elliptic Four Exponentials Theorems over $k$ and $\Qbar$ and, for simple abelian varieties of arbitrary dimension $g \ge 1$, the Strong Abelian Four Exponentials Theorem over $\Qbar(P_0)$. Two natural open problems mark the boundary directly beyond the present paper.
+
+First, in Corollary~\ref{cor:elliptic-4exp}(1) ($g = 1$), the explicit period-matrix computation showed that the $k$-basis of $\Omega \otimes \Q$ together with $2\pi i$ is algebraically independent over $\Qbar$, allowing Strong Elliptic Four Exponentials to be stated over $\Qbar$ rather than $\Qbar(P_E)$. For a simple abelian variety $A/\Qbar$ of dimension $g \ge 2$, writing $Q := \mathrm{pr}_{\Lie(A)} P_0$ for the first-kind period block and $\mu$ for the similitude character on $G = \MT(A)$, genericity of $P_0$ in its period torsor (Proposition~\ref{prop:base-case}(2)) determines the first-kind period transcendence degree exactly:
+\[
+\trdeg_{\Qbar} \Qbar(Q, 2\pi i) \;=\; \dim G - \dim\bigl\{a \in G_\C : Q a = Q,\; \mu(a) = 1\bigr\}.
+\]
+However, algebraic independence over $\Qbar$ of individual first-kind period entries can fail in dimension $g \ge 2$---and can even create genuine rank-one $2 \times 2$ obstructions over $\Qbar$. Explicitly, Gao and Ullmo~\cite[\S\S2.4, 4.2, and Corollary~5.2]{GU26} construct a simple anti-Weyl CM abelian fourfold ($g = 4$, the reflex of a Weyl sextic CM type) with four $\Qbar$-linearly independent first-kind eigenperiods $p_\varnothing, p_2, p_3, p_{23}$ satisfying $p_\varnothing p_{23} = p_2 p_3$, so $(x_1, x_2) = (1, p_3/p_\varnothing)$ and $(y_1, y_2) = (p_\varnothing, p_2)$ are each linearly independent over $\Qbar$ while all four products $x_i y_j$ are first-kind periods (consistent with Corollary~\ref{cor:abelian-4exp}, since $x_2 \in \Qbar(P_0)$). Under Theorem~\ref{thm:logs}, such constant period relations are the \emph{only} obstruction: as soon as any entry $x_i y_j$ involves a nonconstant logarithm variable, the UFD argument forces a row or column ratio into $\Qbar(P_0)$, and comparing a nonzero variable coefficient forces that ratio into $\Qbar$. This motivates our first open question:
+
+\nopagebreak\begin{question}[Constant period obstructions to $\Qbar$-coefficient Abelian Four Exponentials for $g \ge 2$]\label{oq:abelian-4exp-qbar}
+For a simple abelian variety $A/\Qbar$ of dimension $g \ge 2$, how can one classify all constant $2 \times 2$ rank-one obstructions inside the $\Qbar$-linear span of $1$, $2\pi i$, and the first-kind periods $\Lambda_A \subset \Lie(A)(\C)$, and for which simple $A/\Qbar$ (in particular, every non-CM simple $A/\Qbar$) does the Strong Abelian Four Exponentials statement hold directly over $\Qbar$ without base-change to $\Qbar(P_0)$?
+\end{question}
+
+Second, Theorem~\ref{thm:main-schanuel} treats \emph{split} $1$-motives $M = [\Z \oplus \Z^r \to X \times \Gm^r]$. For \emph{non-split} $1$-motives $M = [\Z^r \to \mathcal{G}]$ (involving third-kind abelian integrals and the Weierstrass $\sigma$-function~\cite{Ber25}), Peng and Wu~\cite[Propositions~14 and~15]{PW26} unconditionally disprove Bertolin's printed numerical semi-elliptic formula~\cite[Conjecture~0.2]{Ber25} (via cancellation between logarithmic shifts and Serre multipliers), while leaving intact the intrinsic Mumford--Tate period inequality $\trdeg \ge \dim \MT(M)$ (which~\cite[Theorem~B and Corollaries~12--13]{PW26} derive conditionally from \emph{Effective Zilber--Pink} /~\texttt{H-P11}). Extending the Zero-Residue / Compact-Albanese dichotomy to establish this intrinsic non-split bound directly from~\cite{OAI-Mon26,OAI-MT26}---without assuming \emph{Effective Zilber--Pink}---via the proposed proof route would require both a non-split analogue of~\cite[Theorem~1.1]{Goe26B} (as posed in~\cite[Open Question~6.1]{Goe26B}) and control of nontrivial residues of third-kind differentials on $\widetilde{G}_{\gr}$:
+
+\begin{question}[Non-split semi-abelian Schanuel with third-kind integrals]\label{oq:nonsplit-schanuel}
+Does the intrinsic Mumford--Tate analogue of Theorem~\ref{thm:main-schanuel} hold for general non-split $1$-motives $M = [\Z^r \to \mathcal{G}]$ over $A/\Qbar$ (where $\mathcal{G}$ is a nontrivial extension of $X$ by $\Gm^s$) directly from the period-monodromy and Mumford--Tate inputs~\cite{OAI-Mon26,OAI-MT26}, incorporating the third-kind logarithmic periods of~\cite{Ber25} into the Zero-Residue / Compact-Albanese elimination mechanism?
+\end{question}
+
+\appendix
+
+\section{Pinned Transfer Engine and Upstream Inputs}\label{app:premises}
+
+To keep the logical dependencies completely transparent, we collect here the exact statements imported from our companion paper~\cite{Goe26B} and the December 2026 OpenAI preprints~\cite{OAI-Mon26,OAI-MT26} (pinned to commit \texttt{0a7d702}), separated from the proofs in Sections~\ref{sec:setup}--\ref{sec:four-exp}. We take the internal proofs of~\cite{OAI-Mon26,OAI-MT26} as given. Neither the exponential Schanuel preprint~\cite{OAI-Sch26} nor the contemporaneous relative-Schanuel preprint~\cite{LLB26} is invoked as a proof dependency here. Explicitly, the $X = 0$ ($m = 0$) specialization of Theorems~\ref{thm:main-schanuel} and~\ref{thm:logs} recovers relative exponential Schanuel over the period field $\Qbar(P_0)$ (consistent with~\cite{OAI-Sch26} and~\cite[Theorem~1.1]{LLB26}), and the $X = 0, r = 0$ case of Proposition~\ref{prop:base-case}(2) yields the Grothendieck period equality $\trdeg_{\Qbar}\Qbar(P_0) = \dim\MT(A)$ directly from~\cite[Theorem~1.2]{OAI-MT26} and~\cite[Theorem~7.3]{OAI-Mon26} (recovering Chudnovsky's CM independence of $\omega_1, \eta_1$~\cite{Chu80} and upgrading non-CM elliptic curves from Chudnovsky's lower bound $\ge 2$ to $4$). Neither~\cite{OAI-Sch26} nor~\cite{LLB26} treats abelian or elliptic endpoints $\exp_A(z)$, second-kind $\zeta$-values, non-CM abelian Lindemann--Weierstrass, or elliptic and abelian Four Exponentials. Contemporaneously on Zenodo, Peng and Wu~\cite[Theorem~B, Corollaries~12--13]{PW26} deduce conditional period bounds for general complex $1$-motives from their finite-precision submersion hypothesis~\texttt{H-P11} (derived in~\cite[Corollary~17]{PW26} from OpenAI's \emph{Effective Zilber--Pink} preprint); in particular,~\cite[Theorem~B, Corollary~12]{PW26} recover split period lower bounds under~\texttt{H-P11}, and taking empty $q$-lists with algebraic inputs in~\cite[Corollary~13, eqs.~(31)--(32)]{PW26} yields the elliptic Bertolin--Waldschmidt Lindemann--Weierstrass bound under~\texttt{H-P11}. By contrast, our proofs make no use of \emph{Effective Zilber--Pink} or~\texttt{H-P11}: they work directly from~\cite{OAI-Mon26,OAI-MT26} via Setting~I transfer~\cite{Goe26B} and the Zero-Residue / Compact-Albanese dichotomy, establish exact full differential rank in Theorem~\ref{thm:main-schanuel}, and deduce higher-dimensional non-CM and CM Abelian Lindemann--Weierstrass (Theorem~\ref{thm:abelian-lw}), abelian logarithm independence (Theorem~\ref{thm:logs}), and Ordinary and Strong Elliptic and Abelian Four Exponentials (Corollaries~\ref{cor:elliptic-4exp} and~\ref{cor:abelian-4exp}).
+
+\begin{enumerate}
+\item \emph{Setting~I Moving-Sheet Subgroup-Inclusion Transfer (\cite[Theorem~1.1, Setting~I]{Goe26B}).} Let $E_0 \subset \C$ be a number field containing $i$, let $W/E_0$ be a smooth irreducible affine variety with a $\Qbar$-generic point $x \in W(\C)$, and let $f \in E_0[W]$ satisfy $f(x) \notin \Qbar$. For a fixed polarized abelian variety $(A, \psi)/E_0$, an abelian subquotient $X$ of $A^m$ over $E_0$, a section $P : W \to X$ disjoint from $O$ when $\dim X > 0$, regular units $y_1, \dots, y_r \in \mathcal{O}(W)^\times$ avoiding $1$, and algebraic candidate matrix $\sigma(w) = (T(w), Z(w), t(w), z(w))$ on $W$ with $\sigma(x) = c(x)$ and discrepancy $\Phi = c^{-1}\sigma : (W, x) \to (M_{\amb}(\C), 1)$ (where $M_{\amb} = \MT(A) \ltimes (H_1(X, \Q) \oplus \Q(1)^r)$ and $\omega = \Phi^{-1}d\Phi$), there exist a connected complex algebraic subgroup $H^* \subseteq M_{\amb,\C}$ projecting onto $G_\C$ and a tangent vector $v \in T_x W$ such that $(H^*, 1) \subseteq \Phi(W, x)$, $\omega_x(v) \in \Lie(H^*)$, and $df_x(v) \neq 0$.
+\item \emph{Smooth-divisor blowup presentation, marked $1$-motive identification, and quotient compatibility (\cite[Lemma~3.1, Proposition~3.3(2), Lemma~4.1, \S4.2, Remark~4.6]{Goe26B}).} For any abelian variety $X/\Qbar$ with $\dim X \ge 1$ and point $P \in X(\C) \setminus \{O\}$, blowing up $\{O, P\} \subset X$ (when $\dim X \ge 2$; when $\dim X = 1$, $\{O, P\}$ is already a smooth divisor) together with the toric pairs $(\Gm, \{1, y_j\})$ compatibly presents $H^1(A) \oplus H^1(X, \{O, P\}) \oplus \bigoplus_j H^1(\Gm, \{1, y_j\})$ inside~\cite[\S8.1]{OAI-Mon26} with nonnegative Hodge indices, and in the marked Betti basis its mixed Hodge and $2$-adic \'etale realizations coincide canonically with those of the split $1$-motive $[\Z \oplus \Z^r \to X \times \Gm^r]$. When $\dim X = 0$, the abelian path block is omitted altogether, presenting $H^1(A) \oplus \bigoplus_j H^1(\Gm, \{1, y_j\})$ matching $[\Z^r \to \Gm^r]$ (and $H^1(A)$ alone when $\dim X = r = 0$). Moreover, for any homomorphism $\varphi : X \to X'$ over $\Qbar$ and local algebraic sections $s : U_X \to X^\natural$ and $s' : U_{X'} \to (X')^\natural$ over $\Qbar$, the universal-extension lift $\varphi^\natural : X^\natural \to (X')^\natural$ satisfies $\kappa_\varphi(P) := \varphi^\natural s(P) - s'(\varphi(P)) \in K_{X'}$, an algebraic morphism $U_X \cap \varphi^{-1}(U_{X'}) \to K_{X'}$ over $\Qbar$, and the marked logarithm $\ell' := \varphi_{\dR}(\ell) - \kappa_\varphi(P)$ satisfies $\exp_{(X')^\natural}(\ell') = s'(\varphi(P))$.
+\item \emph{Mumford--Tate theorem for $1$-motives and period orbit bound over number fields (\cite[Theorem~1.2]{OAI-MT26}, \cite[Theorem~7.3]{OAI-Mon26}).} Used solely in the algebraic-endpoint base case (Proposition~\ref{prop:base-case}(2)): for a finite sum $M_0$ of $1$-motives defined over a number field $F \subset \Qbar$, the connected algebraic $2$-adic Galois image $G_2(M_0)$ equals $\MT(M_0)_{\Q_2}$, and if $M_0$ is compatibly presented inside~\cite[\S8.1]{OAI-Mon26}, its Betti-to-de Rham comparison matrix $c_{M_0}$ satisfies $\trdeg_{\Qbar} \Qbar(c_{M_0}) \ge \dim G_2(M_0)$.
+\item \emph{Classical geometric and transcendence inputs.} We use Deligne's theorem on absolute Hodge cycles on abelian varieties~\cite[Main Theorem~2.11, Proposition~2.9, and Corollary~6.4]{Del82}, Deligne's mixed Hodge description of $1$-motives~\cite[(10.1.3)--(10.1.6)]{Del74}, the extension of rational maps from smooth varieties to abelian varieties~\cite[Theorem~3.2]{Mil08}, and W\"ustholz's Analytic Subgroup Theorem~\cite[Main Theorem]{Wus89}.
+\end{enumerate}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, steered by the author in a continuous critical dialogue, variously with Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result and claim in this paper and assumes full responsibility for its correctness.
+
+\begin{thebibliography}{99}
+
+\bibitem{Ax71}
+J.~Ax, \emph{On Schanuel's conjectures}, Ann.\ of Math.\ (2) \textbf{93} (1971), no.~2, 252--268.
+
+\bibitem{BT25}
+B.~Bakker and J.~Tsimerman, \emph{Functional transcendence of periods and the geometric Andr\'e--Grothendieck period conjecture}, Forum Math.\ Sigma \textbf{13} (2025), Paper No.~e97, 24~pp.
+
+\bibitem{Ber02}
+C.~Bertolin, \emph{P\'eriodes de $1$-motifs et transcendance}, J.\ Number Theory \textbf{97} (2002), no.~2, 204--221.
+
+\bibitem{Ber03}
+C.~Bertolin, \emph{Le radical unipotent du groupe de Galois motivique d'un $1$-motif}, Math.\ Ann.\ \textbf{327} (2003), no.~3, 585--607.
+
+\bibitem{Ber25}
+C.~Bertolin, \emph{A conjecture in Schanuel style for $1$-motives}, preprint (2025/2026), \href{https://arxiv.org/abs/2509.08700}{arXiv:2509.08700v3}
+
+\bibitem{Ber26}
+C.~Bertolin, \emph{Algebraic independence of the exponential and Weierstrass $\wp$-functions}, preprint (Sept.\ 2026), \href{https://arxiv.org/abs/2609.15294}{arXiv:2609.15294v1}
+
+\bibitem{BPSS22}
+C.~Bertolin, P.~Philippon, B.~Saha, and E.~Saha, \emph{Semi-abelian analogues of Schanuel Conjecture and applications}, J.\ Algebra \textbf{596} (2022), 250--288.
+
+\bibitem{BW25}
+C.~Bertolin and M.~Waldschmidt, \emph{Variations on Schanuel's conjecture for elliptic and quasi-elliptic functions I: the split case}, Hardy--Ramanujan J.\ \textbf{48} (2025), part~A, 10--29.
+
+\bibitem{Chu80}
+G.~V.~Chudnovsky, \emph{Algebraic independence of values of exponential and elliptic functions}, in \emph{Proceedings of the International Congress of Mathematicians (Helsinki, 1978)}, Vol.~1, Acad.\ Sci.\ Fennica, Helsinki, 1980, 339--350.
+
+\bibitem{Del74}
+P.~Deligne, \emph{Th\'eorie de Hodge III}, Publ.\ Math.\ Inst.\ Hautes \'Etudes Sci.\ \textbf{44} (1974), 5--77.
+
+\bibitem{Del82}
+P.~Deligne, \emph{Hodge cycles on abelian varieties} (notes by J.~S.~Milne), in \emph{Hodge Cycles, Motives, and Shimura Varieties}, Lecture Notes in Math., vol.~900, Springer, Berlin, 1982, 9--100.
+
+\bibitem{DLMF}
+NIST Digital Library of Mathematical Functions, Chapter~23 (\emph{Weierstrass Elliptic and Modular Functions}), \S23.10, \href{https://dlmf.nist.gov/23.10}{dlmf.nist.gov/23.10}
+
+\bibitem{FM24}
+T.~J.~Fonseca and N.~Matthes, \emph{A note on the Gauss--Manin connection for abelian schemes}, Rend.\ Semin.\ Mat.\ Univ.\ Padova \textbf{152} (2024), 117--131.
+
+\bibitem{GU26}
+Z.~Gao and E.~Ullmo, \emph{Hodge cycles and quadratic relations between holomorphic periods on CM abelian varieties}, J.\ Inst.\ Math.\ Jussieu \textbf{25} (2026), no.~1, 215--249.
+
+\bibitem{Goe26A}
+D.~Goel, \emph{Nesterenko's (2001) Four-of-Five Conjecture Is True, and in Fact Five of Six with $\pi$}, companion preprint (Dec.\ 2026), \href{https://hexagonmath.org/2612.01582}{hexagon:2612.01582}; \href{https://doi.org/10.5281/zenodo.25142725}{doi:10.5281/zenodo.25142725}
+
+\bibitem{Goe26B}
+D.~Goel, \emph{Uniform Subgroup Transfer for Periods of Abelian Varieties and Elliptic Curves}, companion preprint (Dec.\ 2026), \href{https://hexagonmath.org/2612.01622}{hexagon:2612.01622}; \href{https://doi.org/10.5281/zenodo.25147188}{doi:10.5281/zenodo.25147188}
+
+\bibitem{HW22}
+A.~Huber and G.~W\"ustholz, \emph{Transcendence and Linear Relations of $1$-Periods}, Cambridge Tracts in Math., vol.~227, Cambridge Univ.\ Press, Cambridge, 2022.
+
+\bibitem{Kri26}
+S.~Krisman, \emph{Period relations as period terms: linear independence at CM and Beta periods}, preprint (Nov.\ 2026), \href{https://hexagonmath.org/2611.00256v1}{hexagon:2611.00256v1}
+
+\bibitem{LLB26}
+C.~D.~Long and A.-A.~Le~Blanc, \emph{A relative Schanuel theorem over fields of periods}, preprint (Dec.\ 2026), \href{https://hexagonmath.org/2612.01535}{hexagon:2612.01535v1}
+
+\bibitem{Mas75}
+D.~W.~Masser, \emph{Elliptic Functions and Transcendence}, Lecture Notes in Math., vol.~437, Springer, Berlin, 1975.
+
+\bibitem{Mil08}
+J.~S.~Milne, \emph{Abelian Varieties}, course notes v2.00 (2008), \href{https://www.jmilne.org/math/CourseNotes/av.html}{jmilne.org/math/CourseNotes/av.html}
+
+\bibitem{OAI-Mon26}
+OpenAI, \emph{Monodromy and algebraic relations among periods}, preprint (Dec.\ 2026), \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf}{github.com/openai/math (commit 0a7d702)}
+
+\bibitem{OAI-MT26}
+OpenAI, \emph{The Mumford--Tate conjecture for abelian varieties}, preprint (Dec.\ 2026), \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-Mumford-Tate-conjecture-for-abelian-varieties-December-11-2026/paper.pdf}{github.com/openai/math (commit 0a7d702)}
+
+\bibitem{OAI-Sch26}
+OpenAI, \emph{Schanuel's conjecture}, preprint (Dec.\ 2026), \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Schanuels-conjecture-December-11-2026/paper.pdf}{github.com/openai/math (commit 0a7d702)}
+
+\bibitem{PW26}
+Q.~Peng and P.~Wu, \emph{Unconditional counterexamples to Bertolin's numerical semi-elliptic conjecture and conditional Schanuel bounds for modular values, exponentials and complex $1$-motives}, preprint (Dec.\ 13, 2026), \href{https://doi.org/10.5281/zenodo.25144379}{doi:10.5281/zenodo.25144379}
+
+\bibitem{Phi83}
+P.~Philippon, \emph{Vari\'et\'es ab\'eliennes et ind\'ependance alg\'ebrique II: Un analogue ab\'elien du th\'eor\`eme de Lindemann--Weierstrass}, Invent.\ Math.\ \textbf{72} (1983), no.~3, 389--405.
+
+\bibitem{Phi87}
+P.~Philippon, \emph{Ind\'ependance et groupes alg\'ebriques}, in \emph{Number Theory (Montreal, Que., 1985)}, CMS Conf.\ Proc., vol.~7, Amer.\ Math.\ Soc., Providence, RI, 1987, 279--284.
+
+\bibitem{SK26}
+K.~Senthil Kumar, \emph{Algebraic independence of values of Weierstrass elliptic and zeta functions}, Proc.\ Edinb.\ Math.\ Soc.\ (2) \textbf{69} (2026), no.~4, 1239--1271.
+
+\bibitem{Wal04}
+M.~Waldschmidt, \emph{Open Diophantine problems}, Mosc.\ Math.\ J.\ \textbf{4} (2004), no.~1, 245--305.
+
+\bibitem{Wus83}
+G.~W\"ustholz, \emph{\"Uber das abelsche Analogon des Lindemannschen Satzes. I}, Invent.\ Math.\ \textbf{72} (1983), no.~3, 363--388.
+
+\bibitem{Wus89}
+G.~W\"ustholz, \emph{Algebraische Punkte auf analytischen Untergruppen algebraischer Gruppen}, Ann.\ of Math.\ (2) \textbf{129} (1989), no.~3, 501--517.
+
+\end{thebibliography}
+
+\end{document}
