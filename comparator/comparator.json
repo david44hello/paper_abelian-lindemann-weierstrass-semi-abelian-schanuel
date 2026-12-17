@@ -1,0 +1,36 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "SemiAbelianSchanuel",
+  "definition_names": [],
+  "theorem_names": [
+    "SemiAbelianSchanuel.Paper.nonvacuous_ambient_group_and_elliptic",
+    "SemiAbelianSchanuel.Paper.nonvacuous_split_motive_setup",
+    "SemiAbelianSchanuel.Paper.ambient_group_ad_and_transfer",
+    "SemiAbelianSchanuel.Paper.maurer_cartan_cancellation_and_elliptic_det",
+    "SemiAbelianSchanuel.Paper.remark_2_1_section_change_preserves_field",
+    "SemiAbelianSchanuel.Paper.proposition_2_2_part1_unipotent_radical",
+    "SemiAbelianSchanuel.Paper.proposition_2_2_part2_algebraic_endpoint_base",
+    "SemiAbelianSchanuel.Paper.lemma_2_3_part1_no_toric_vector",
+    "SemiAbelianSchanuel.Paper.lemma_2_3_part2_no_abelian_subvariety",
+    "SemiAbelianSchanuel.Paper.lemma_3_1_zero_residue_and_case1",
+    "SemiAbelianSchanuel.Paper.lemma_3_2_compact_albanese_and_case2",
+    "SemiAbelianSchanuel.Paper.theorem_1_1_split_semi_abelian_schanuel",
+    "SemiAbelianSchanuel.Paper.corollary_1_2_general_tuple_schanuel",
+    "SemiAbelianSchanuel.Paper.lemma_4_1_wustholz_nontorsion",
+    "SemiAbelianSchanuel.Paper.four_field_additivity_pure",
+    "SemiAbelianSchanuel.Paper.theorem_1_3_abelian_lindemann_weierstrass",
+    "SemiAbelianSchanuel.Paper.corollary_1_4_elliptic_lw_bw25_conj23",
+    "SemiAbelianSchanuel.Paper.theorem_1_5_semi_abelian_logarithms",
+    "SemiAbelianSchanuel.Paper.elliptic_period_pi_and_linear_cob_pure",
+    "SemiAbelianSchanuel.Paper.corollary_1_6_part1_elliptic_logs_with_periods",
+    "SemiAbelianSchanuel.Paper.ufd_two_by_two_four_exponentials_pure",
+    "SemiAbelianSchanuel.Paper.corollary_1_6_part2_ordinary_elliptic_4exp",
+    "SemiAbelianSchanuel.Paper.corollary_1_6_part3_strong_elliptic_4exp",
+    "SemiAbelianSchanuel.Paper.corollary_1_7_strong_abelian_4exp"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

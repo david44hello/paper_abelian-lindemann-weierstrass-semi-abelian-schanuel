@@ -1,0 +1,56 @@
+/-
+Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
+-/
+module
+
+import SemiAbelianSchanuel
+
+#check @SemiAbelianSchanuel.Paper.nonvacuous_ambient_group_and_elliptic
+#check @SemiAbelianSchanuel.Paper.nonvacuous_split_motive_setup
+#check @SemiAbelianSchanuel.Paper.ambient_group_ad_and_transfer
+#check @SemiAbelianSchanuel.Paper.maurer_cartan_cancellation_and_elliptic_det
+#check @SemiAbelianSchanuel.Paper.remark_2_1_section_change_preserves_field
+#check @SemiAbelianSchanuel.Paper.proposition_2_2_part1_unipotent_radical
+#check @SemiAbelianSchanuel.Paper.proposition_2_2_part2_algebraic_endpoint_base
+#check @SemiAbelianSchanuel.Paper.lemma_2_3_part1_no_toric_vector
+#check @SemiAbelianSchanuel.Paper.lemma_2_3_part2_no_abelian_subvariety
+#check @SemiAbelianSchanuel.Paper.lemma_3_1_zero_residue_and_case1
+#check @SemiAbelianSchanuel.Paper.lemma_3_2_compact_albanese_and_case2
+#check @SemiAbelianSchanuel.Paper.theorem_1_1_split_semi_abelian_schanuel
+#check @SemiAbelianSchanuel.Paper.corollary_1_2_general_tuple_schanuel
+#check @SemiAbelianSchanuel.Paper.lemma_4_1_wustholz_nontorsion
+#check @SemiAbelianSchanuel.Paper.four_field_additivity_pure
+#check @SemiAbelianSchanuel.Paper.theorem_1_3_abelian_lindemann_weierstrass
+#check @SemiAbelianSchanuel.Paper.corollary_1_4_elliptic_lw_bw25_conj23
+#check @SemiAbelianSchanuel.Paper.theorem_1_5_semi_abelian_logarithms
+#check @SemiAbelianSchanuel.Paper.elliptic_period_pi_and_linear_cob_pure
+#check @SemiAbelianSchanuel.Paper.corollary_1_6_part1_elliptic_logs_with_periods
+#check @SemiAbelianSchanuel.Paper.ufd_two_by_two_four_exponentials_pure
+#check @SemiAbelianSchanuel.Paper.corollary_1_6_part2_ordinary_elliptic_4exp
+#check @SemiAbelianSchanuel.Paper.corollary_1_6_part3_strong_elliptic_4exp
+#check @SemiAbelianSchanuel.Paper.corollary_1_7_strong_abelian_4exp
+
+#print axioms SemiAbelianSchanuel.Paper.nonvacuous_ambient_group_and_elliptic
+#print axioms SemiAbelianSchanuel.Paper.nonvacuous_split_motive_setup
+#print axioms SemiAbelianSchanuel.Paper.ambient_group_ad_and_transfer
+#print axioms SemiAbelianSchanuel.Paper.maurer_cartan_cancellation_and_elliptic_det
+#print axioms SemiAbelianSchanuel.Paper.remark_2_1_section_change_preserves_field
+#print axioms SemiAbelianSchanuel.Paper.proposition_2_2_part1_unipotent_radical
+#print axioms SemiAbelianSchanuel.Paper.proposition_2_2_part2_algebraic_endpoint_base
+#print axioms SemiAbelianSchanuel.Paper.lemma_2_3_part1_no_toric_vector
+#print axioms SemiAbelianSchanuel.Paper.lemma_2_3_part2_no_abelian_subvariety
+#print axioms SemiAbelianSchanuel.Paper.lemma_3_1_zero_residue_and_case1
+#print axioms SemiAbelianSchanuel.Paper.lemma_3_2_compact_albanese_and_case2
+#print axioms SemiAbelianSchanuel.Paper.theorem_1_1_split_semi_abelian_schanuel
+#print axioms SemiAbelianSchanuel.Paper.corollary_1_2_general_tuple_schanuel
+#print axioms SemiAbelianSchanuel.Paper.lemma_4_1_wustholz_nontorsion
+#print axioms SemiAbelianSchanuel.Paper.four_field_additivity_pure
+#print axioms SemiAbelianSchanuel.Paper.theorem_1_3_abelian_lindemann_weierstrass
+#print axioms SemiAbelianSchanuel.Paper.corollary_1_4_elliptic_lw_bw25_conj23
+#print axioms SemiAbelianSchanuel.Paper.theorem_1_5_semi_abelian_logarithms
+#print axioms SemiAbelianSchanuel.Paper.elliptic_period_pi_and_linear_cob_pure
+#print axioms SemiAbelianSchanuel.Paper.corollary_1_6_part1_elliptic_logs_with_periods
+#print axioms SemiAbelianSchanuel.Paper.ufd_two_by_two_four_exponentials_pure
+#print axioms SemiAbelianSchanuel.Paper.corollary_1_6_part2_ordinary_elliptic_4exp
+#print axioms SemiAbelianSchanuel.Paper.corollary_1_6_part3_strong_elliptic_4exp
+#print axioms SemiAbelianSchanuel.Paper.corollary_1_7_strong_abelian_4exp
