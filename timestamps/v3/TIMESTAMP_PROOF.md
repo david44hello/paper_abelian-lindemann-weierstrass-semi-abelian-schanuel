@@ -9,7 +9,7 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 - **Proof Package Generated:** `2026-12-23 09:31:34 UTC`
 - **Manifest (`SHA256SUMS.txt`) SHA-256:** `c8be645f489d5058da73066800a2b76f2c5c3a86086c660bec015fa631d2e72f`
 - **RFC 3161 Trusted Timestamp (Instant UTC):** **VERIFIED — 2026-12-23 09:31:32 UTC** (signed by DigiCert, serial `0x3591FB65AED76E868148378395776CD6`; verified locally with OpenSSL against system CA root bundle)
-- **OpenTimestamps (Bitcoin Blockchain):** **Pending Bitcoin confirmation — submitted 2026-12-23 09:31 UTC** (4 public Bitcoin calendar(s) committed; Bitcoin block inclusion typically completes in 1–2 hours; not yet Bitcoin-confirmed)
+- **OpenTimestamps (Bitcoin Blockchain):** **Confirmed in Bitcoin block #981302 at 2026-12-23 10:39:51 UTC** (block hash `000000000000000000016e8eae0e17984b11c82a15344daaf7af98ab6ba54f5f`; cryptographically verified merkle root)
 
 ## Certified Files & Exact SHA-256 Fingerprints
 | File | Size (bytes) | SHA-256 |
@@ -21,8 +21,8 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 ## Cryptographic Proof Files in This Folder
 - **RFC 3161 (`.tsr`):** `SHA256SUMS.txt.tsr` certifies `SHA256SUMS.txt` (SHA-256 `c8be645f489d5058da73066800a2b76f2c5c3a86086c660bec015fa631d2e72f`) at **`2026-12-23 09:31:32 UTC`** via DigiCert (`http://timestamp.digicert.com`), status: **VERIFIED**.
 - **RFC 3161 (`.tsr`):** `abelian_lindemann_weierstrass_semi_abelian_schanuel_v3_frozen.pdf.tsr` certifies `abelian_lindemann_weierstrass_semi_abelian_schanuel_v3_frozen.pdf` (SHA-256 `8369be003de585b505dc15c34c9ef1973f28884dc0a6fe87da73442c4fcb6a97`) at **`2026-12-23 09:31:32 UTC`** via DigiCert (`http://timestamp.digicert.com`), status: **VERIFIED**.
-- **OpenTimestamps (`.ots`):** `SHA256SUMS.txt.ots` certifies `SHA256SUMS.txt` (SHA-256 `c8be645f489d5058da73066800a2b76f2c5c3a86086c660bec015fa631d2e72f`) — **Pending Bitcoin confirmation — submitted 2026-12-23 09:31 UTC** (calendars: `https://alice.btc.calendar.opentimestamps.org`, `https://bob.btc.calendar.opentimestamps.org`, `https://btc.calendar.catallaxy.com`, `https://finney.calendar.eternitywall.com`).
-- **OpenTimestamps (`.ots`):** `abelian_lindemann_weierstrass_semi_abelian_schanuel_v3_frozen.pdf.ots` certifies `abelian_lindemann_weierstrass_semi_abelian_schanuel_v3_frozen.pdf` (SHA-256 `8369be003de585b505dc15c34c9ef1973f28884dc0a6fe87da73442c4fcb6a97`) — **Pending Bitcoin confirmation — submitted 2026-12-23 09:31 UTC** (calendars: `https://alice.btc.calendar.opentimestamps.org`, `https://bob.btc.calendar.opentimestamps.org`, `https://btc.calendar.catallaxy.com`, `https://finney.calendar.eternitywall.com`).
+- **OpenTimestamps (`.ots`):** `SHA256SUMS.txt.ots` certifies `SHA256SUMS.txt` (SHA-256 `c8be645f489d5058da73066800a2b76f2c5c3a86086c660bec015fa631d2e72f`) — **Confirmed in Bitcoin block #981302 at `2026-12-23 10:39:51 UTC`** (block `000000000000000000016e8eae0e17984b11c82a15344daaf7af98ab6ba54f5f`).
+- **OpenTimestamps (`.ots`):** `abelian_lindemann_weierstrass_semi_abelian_schanuel_v3_frozen.pdf.ots` certifies `abelian_lindemann_weierstrass_semi_abelian_schanuel_v3_frozen.pdf` (SHA-256 `8369be003de585b505dc15c34c9ef1973f28884dc0a6fe87da73442c4fcb6a97`) — **Confirmed in Bitcoin block #981302 at `2026-12-23 10:39:51 UTC`** (block `000000000000000000016e8eae0e17984b11c82a15344daaf7af98ab6ba54f5f`).
 
 ## Public Links & Third-Party Web Archives
 - **Zenodo:** https://doi.org/10.5281/zenodo.25454591
